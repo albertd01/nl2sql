@@ -13,6 +13,7 @@ from rapidfuzz import fuzz, process
 from ..db.connect import Database, QueryTimeout
 from ..db.introspect import SchemaCard
 from ..config import AgentConfig
+from .clinical_terms import TERM_SPEC
 from .sql_check import check_sql
 from .value_check import missing_values
 
@@ -109,19 +110,28 @@ TOOL_SPECS = [
 ]
 
 
-def openai_tool_schemas() -> list[dict]:
-    return [{"type": "function", "function": spec} for spec in TOOL_SPECS]
+def tool_specs(config: AgentConfig | None = None) -> list[dict]:
+    specs = list(TOOL_SPECS)
+    if config is not None and config.clinical_terms:
+        specs.insert(-1, TERM_SPEC)  # before final_answer
+    return specs
+
+
+def openai_tool_schemas(config: AgentConfig | None = None) -> list[dict]:
+    return [{"type": "function", "function": spec} for spec in tool_specs(config)]
 
 
 class Toolbox:
-    def __init__(self, db: Database, schema: SchemaCard, config: AgentConfig | None = None):
+    def __init__(self, db: Database, schema: SchemaCard, config: AgentConfig | None = None,
+                 term_expander=None):
         self.db = db
         self.schema = schema
         self.config = config or AgentConfig()
+        self.term_expander = term_expander  # expand(term, kind) -> (candidates, note); see clinical_terms.py
 
     def call(self, name: str, args: dict) -> ToolResult:
         handler = getattr(self, f"_tool_{name}", None)
-        if handler is None or name not in {s["name"] for s in TOOL_SPECS}:
+        if handler is None or name not in {s["name"] for s in tool_specs(self.config)}:
             return ToolResult(f"Unknown tool '{name}'.", ok=False)
         try:
             return handler(**args)
@@ -189,6 +199,41 @@ class Toolbox:
         if res.truncated and method == "substring":
             lines.append("  … more matches exist; refine the term.")
         return ToolResult("\n".join(lines), data={"matches": matches, "method": method})
+
+    def _tool_clinical_terms(self, term: str, kind: str = "other", table: str | None = None,
+                             column: str | None = None) -> ToolResult:
+        if self.term_expander is None:
+            return ToolResult("clinical_terms is not available (no term model configured).", ok=False)
+        try:
+            candidates, note = self.term_expander(term, kind)
+        except Exception as e:  # term model down must not kill the run
+            return ToolResult(f"clinical_terms failed: {type(e).__name__}: {str(e)[:200]}", ok=False)
+        if not candidates:
+            return ToolResult(f"The terminology model returned no candidates for '{term}'.", ok=False,
+                              data={"term": term, "candidates": []})
+        lines = [f"Terminology candidates for '{term}' ({kind}): " + "; ".join(candidates)]
+        if note:
+            lines.append(f"Note: {note}")
+        found: dict[str, list] = {}
+        if table and column:
+            for cand in candidates:
+                res = self._tool_search_values(table, column, cand, limit=5)
+                if not res.ok:
+                    return ToolResult("\n".join(lines + [res.text]), ok=False, data={"term": term, "candidates": candidates})
+                if res.data.get("method") == "substring" and res.data.get("matches"):
+                    found[cand] = res.data["matches"]
+            if found:
+                lines.append(f"Values that exist in {table}.{column}:")
+                for cand, matches in found.items():
+                    shown = ", ".join(json.dumps(v, ensure_ascii=False) + (f" ({n})" if n else "") for v, n in matches)
+                    lines.append(f"  {cand} -> {shown}")
+            else:
+                lines.append(f"None of these occur as substrings in {table}.{column}; try search_values with other wording, "
+                             "or the data may not exist.")
+        else:
+            lines.append("Check them with search_values (or pass table and column) before filtering.")
+        return ToolResult("\n".join(lines), data={"term": term, "candidates": candidates,
+                                                   "found": {k: [v for v, _ in m] for k, m in found.items()}})
 
     def _tool_check_sql(self, sql: str) -> ToolResult:
         check = check_sql(sql, self.schema)

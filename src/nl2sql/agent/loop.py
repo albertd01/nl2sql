@@ -11,7 +11,8 @@ from ..db.connect import Database
 from ..db.introspect import SchemaCard
 from ..tools.self_check import review_final_sql
 from ..tools.toolbox import Toolbox, openai_tool_schemas
-from .models import ModelSpec
+from ..tools.clinical_terms import make_expander
+from .models import ModelSpec, get_model
 from .openrouter import OpenRouterClient, OpenRouterError
 from .prompts import build_system_prompt
 
@@ -63,15 +64,17 @@ class AgentResult:
 
 class Agent:
     def __init__(self, db: Database, schema: SchemaCard, model: ModelSpec, client: OpenRouterClient,
-                 reference_time: str | None = None, config: AgentConfig | None = None):
+                 reference_time: str | None = None, config: AgentConfig | None = None,
+                 term_model: str = "medgemma"):
         self.db = db
         self.schema = schema
         self.model = model
         self.client = client
         self.config = config or AgentConfig()
-        self.toolbox = Toolbox(db, schema, self.config)
+        expander = make_expander(client, get_model(term_model)) if self.config.clinical_terms else None
+        self.toolbox = Toolbox(db, schema, self.config, term_expander=expander)
         self.system_prompt = build_system_prompt(schema, reference_time, self.config, MAX_TURNS)
-        self.tools = openai_tool_schemas()
+        self.tools = openai_tool_schemas(self.config)
 
     def run(self, question: str, on_step: Callable[[Step], None] | None = None) -> AgentResult:
         t0 = time.monotonic()

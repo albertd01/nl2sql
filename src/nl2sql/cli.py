@@ -16,7 +16,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from .agent import MODELS, Agent, AgentResult, OpenRouterClient, Step, get_model
+from .agent import MODELS, REMOTE_MODELS, Agent, AgentResult, OpenRouterClient, Step, get_model
 from .config import AgentConfig
 from .db import Database, build_schema_card
 
@@ -65,7 +65,7 @@ def cmd_ask(args):
     db = Database(args.db)
     schema = build_schema_card(db)
     client = OpenRouterClient()
-    keys = list(MODELS) if args.model == "all" else [args.model]
+    keys = REMOTE_MODELS if args.model == "all" else [args.model]
 
     def run(key: str) -> AgentResult:
         agent = Agent(db, schema, get_model(key), client, reference_time=args.reference_time,
@@ -135,7 +135,7 @@ def cmd_eval_run(args):
     from .eval.datasets import load_suite
     from .eval.runner import SuiteRunner
     items = [it for s in args.suite for it in load_suite(s, split=args.split, limit=args.limit)]
-    keys = list(MODELS) if args.models == ["all"] else args.models
+    keys = REMOTE_MODELS if args.models == ["all"] else args.models
     SuiteRunner(Path(args.run_dir), keys, use_evidence=not args.no_evidence, concurrency=args.concurrency,
                 config=AgentConfig.from_flags(args.config)).run(items)
 

@@ -6,6 +6,10 @@ fallback to lower-precision or unlabeled ("unknown") endpoints. Checked 2026-09-
   - qwen3.8-27b:        bf16 on DeepInfra only
   - deepseek-v4-flash:  no bf16 endpoint; fp8 is the highest available
 If every allowed provider is down, the request fails rather than silently degrading.
+
+Local models (``local=True``) are served by the hausaigen model broker on the KI-Box
+(OpenAI-compatible, default http://127.0.0.1:8080, override with NL2SQL_LOCAL_URL). They have no
+provider routing or cost, and are not part of ``--model all`` (which stays the OpenRouter set).
 """
 from __future__ import annotations
 
@@ -20,6 +24,8 @@ class ModelSpec:
     quantizations: tuple[str, ...]
     reasoning_effort: str | None = None
     extra: dict = field(default_factory=dict)
+    local: bool = False  # served by the local model broker instead of OpenRouter
+    local_url: str | None = None  # local server outside the broker (base URL); None = the broker
 
     def provider_routing(self) -> dict:
         return {
@@ -47,7 +53,52 @@ MODELS: dict[str, ModelSpec] = {
         label="DeepSeek V4 Flash (fp8)",
         quantizations=("fp8",),
     ),
+    # Local models on the KI-Box, via the model broker (openrouter_id = broker model name).
+    "flash-next": ModelSpec(
+        key="flash-next",
+        openrouter_id="flash-next",
+        label="Qwen3.8 Flash-Next (local, Gufo)",
+        quantizations=(),
+        local=True,
+    ),
+    "inkling": ModelSpec(
+        key="inkling",
+        openrouter_id="inkling-2-mini",
+        label="Inkling 2 Mini UD-Q4_K_XL (local, Gufo)",
+        quantizations=(),
+        local=True,
+    ),
+    # Outside the broker: llama.cpp on :8082, next to a small Gufo model (box unit medgemma.service).
+    "medgemma": ModelSpec(
+        key="medgemma",
+        openrouter_id="medgemma-2",
+        label="MedGemma 2 26B-A4B Q4_K_M (local, llama.cpp)",
+        quantizations=(),
+        local=True,
+        local_url="http://127.0.0.1:8082",
+    ),
+    # Same server; output capped at 2,000 tokens and a mild repeat penalty (llama.cpp parameter), after 29 of
+    # MedGemma's generations ran to the 8,000-token default without a tool call (MIMIC dev, 2026-12-04).
+    "medgemma-capped": ModelSpec(
+        key="medgemma-capped",
+        openrouter_id="medgemma-2",
+        label="MedGemma 2 26B-A4B Q4_K_M, 2k cap + repeat penalty (local, llama.cpp)",
+        quantizations=(),
+        local=True,
+        local_url="http://127.0.0.1:8082",
+        extra={"max_tokens": 2000, "repeat_penalty": 1.05},
+    ),
+    "qwen4": ModelSpec(
+        key="qwen4",
+        openrouter_id="qwen4-35b-a3b",
+        label="Qwen4 35B-A3B UD-Q4_K_XL (local, Gufo)",
+        quantizations=(),
+        local=True,
+    ),
 }
+
+# `--model all`: the OpenRouter models, as before local models existed.
+REMOTE_MODELS: list[str] = [k for k, m in MODELS.items() if not m.local]
 
 
 def get_model(key: str) -> ModelSpec:

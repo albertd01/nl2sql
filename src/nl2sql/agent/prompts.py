@@ -76,6 +76,13 @@ conditions. Answer that no records match.
    - If three searches for a concept the question needs find nothing relevant in any table, \
 conclude it cannot be answered instead of continuing to search."""
 
+CLINICAL_TERMS_RULE = (
+    "Clinical wording: when the question names a diagnosis, procedure, drug, lab test, specimen or organism "
+    "in lay, abbreviated or misspelled form, call clinical_terms with the table and column you would filter "
+    "on, and filter on the values it reports as existing. If nothing exists after that and after "
+    "search_values, the data may not be in the database."
+)
+
 # Optional rules, appended after the baseline rules only when their flag is on, so that with
 # all flags off the prompt is identical to the Milestone-2 baseline.
 VALUE_CHECK_RULE = """\
@@ -157,6 +164,8 @@ def build_system_prompt(schema: SchemaCard, reference_time: str | None = None, c
             extra.append(TIE_RULE)
         if config.force_final:
             extra.append(FORCE_FINAL_RULE.format(max_turns=max_turns))
+        if config.clinical_terms:
+            extra.append(CLINICAL_TERMS_RULE)
     extra_rules = "".join(f"{8 + i}. {rule}\n" for i, rule in enumerate(extra))
     return SYSTEM_TEMPLATE.format(
         dialect=schema.dialect, database=schema.database, schema=schema_text, time_rule=time_rule,
