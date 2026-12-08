@@ -116,8 +116,10 @@ for _effort in ("off", "low", "high", "xhigh"):
         extra={"chat_template_kwargs": {"reasoning_effort": _effort}},
     )
 
-# `--model all`: the OpenRouter models, as before local models existed.
-REMOTE_MODELS: list[str] = [k for k, m in MODELS.items() if not m.local]
+# `--model all`: the original three OpenRouter models, as before local models existed.
+# deepseek-v41 is opt-in (--model deepseek-v41) so `all` keeps comparable baselines.
+OPT_IN_MODELS = {"deepseek-v41"}
+REMOTE_MODELS: list[str] = [k for k, m in MODELS.items() if not m.local and k not in OPT_IN_MODELS]
 
 
 def get_model(key: str) -> ModelSpec:
