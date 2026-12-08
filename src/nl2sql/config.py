@@ -21,6 +21,7 @@ class AgentConfig:
     tie_check: bool = False     # 3.5 part 2: self-check also flags ORDER BY ... LIMIT cutting through a tie
     abstain_rule_v2: bool = False  # 3.3b refined answerability rules (nonexistent entities, no substitution, advice)
     clinical_terms: bool = False   # 4.1 clinical_terms tool: a medical model proposes terminology, checked against the DB
+    ontology: bool = False         # 4.2 auto-ontology semantic layer (snapshot, NL2SQL_ONTOLOGY) added to the prompt
 
     @classmethod
     def from_flags(cls, spec: str | None) -> "AgentConfig":

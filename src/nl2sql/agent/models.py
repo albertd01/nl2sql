@@ -53,6 +53,14 @@ MODELS: dict[str, ModelSpec] = {
         label="DeepSeek V4 Flash (fp8)",
         quantizations=("fp8",),
     ),
+    # https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017 (763B, MIT). Checked 2026-12-05: no bf16
+    # endpoint on OpenRouter; fp8 is the highest available (fp4/mxfp4/unknown endpoints excluded).
+    "deepseek-v41": ModelSpec(
+        key="deepseek-v41",
+        openrouter_id="deepseek/deepseek-v4.1-flash-1017",
+        label="DeepSeek V4.1 Flash 1017 (fp8)",
+        quantizations=("fp8",),
+    ),
     # Local models on the KI-Box, via the model broker (openrouter_id = broker model name).
     "flash-next": ModelSpec(
         key="flash-next",
@@ -96,6 +104,17 @@ MODELS: dict[str, ModelSpec] = {
         local=True,
     ),
 }
+
+# Qwen4 thinking levels (chat template: xhigh, high, low, off; unset = high, so plain `qwen4` is high).
+for _effort in ("off", "low", "high", "xhigh"):
+    MODELS[f"qwen4-{_effort}"] = ModelSpec(
+        key=f"qwen4-{_effort}",
+        openrouter_id="qwen4-35b-a3b",
+        label=f"Qwen4 35B-A3B UD-Q4_K_XL, thinking {_effort} (local, Gufo)",
+        quantizations=(),
+        local=True,
+        extra={"chat_template_kwargs": {"reasoning_effort": _effort}},
+    )
 
 # `--model all`: the OpenRouter models, as before local models existed.
 REMOTE_MODELS: list[str] = [k for k, m in MODELS.items() if not m.local]

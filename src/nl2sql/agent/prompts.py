@@ -142,6 +142,9 @@ def build_system_prompt(schema: SchemaCard, reference_time: str | None = None, c
         )
     else:
         schema_text = cards
+    if config is not None and getattr(config, "ontology", False):
+        from nl2sql.ontology import ontology_context
+        schema_text = f"{schema_text}\n\n{ontology_context()}"
     now = reference_time or datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     time_rule = (
         f"7. Treat the current date/time as {now} for relative phrases like \"this year\", "

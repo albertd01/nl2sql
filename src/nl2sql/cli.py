@@ -231,6 +231,9 @@ def main(argv=None):
 
     e = sub.add_parser("eval", help="Benchmark suites").add_subparsers(dest="eval_cmd", required=True)
     suites = ["mimic", "bird"]
+    # Derived suites (e.g. mimic_opaque, written by a script, not by `prepare`) can be run too.
+    from .eval.datasets import SUITES_DIR
+    runnable = suites + sorted(p.stem for p in SUITES_DIR.glob("*.jsonl") if p.stem not in suites)
 
     p = e.add_parser("prepare", help="Build normalized suites with fixed dev/test splits")
     p.add_argument("--suite", nargs="+", default=suites, choices=suites)
@@ -243,7 +246,7 @@ def main(argv=None):
 
     p = e.add_parser("run", help="Run models over suites (resumable)")
     p.add_argument("run_dir")
-    p.add_argument("--suite", nargs="+", default=suites, choices=suites)
+    p.add_argument("--suite", nargs="+", default=suites, choices=runnable)
     p.add_argument("--split", default="dev", choices=["dev", "test", "reserve"])
     p.add_argument("--models", nargs="+", default=["all"], choices=[*MODELS, "all"])
     p.add_argument("--limit", type=int, help="First N items per suite (smoke tests)")

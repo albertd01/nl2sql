@@ -1,0 +1,6064 @@
+{
+ "tables": {
+  "hosp.admissions": {
+   "source": "mimic-ehrsql",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "admittime",
+    "dischtime",
+    "admission_type",
+    "admission_location",
+    "discharge_location",
+    "insurance",
+    "language",
+    "marital_status",
+    "age"
+   ],
+   "description": "One hospital admission record used to track patient stay details and demographics."
+  },
+  "icu.chartevents": {
+   "source": "mimic-ehrsql",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "stay_id",
+    "itemid",
+    "charttime",
+    "valuenum",
+    "valueuom"
+   ],
+   "description": "A single clinical observation measurement used to track patient vitals and nursing charts."
+  },
+  "hosp.cost": {
+   "source": "mimic-ehrsql",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "event_type",
+    "event_id",
+    "chargetime",
+    "cost"
+   ],
+   "description": "A specific billing charge event used to track healthcare costs per admission."
+  },
+  "hosp.d_icd_diagnoses": {
+   "source": "mimic-ehrsql",
+   "columns": [
+    "icd_code",
+    "long_title"
+   ],
+   "description": "A mapping of ICD codes to their long descriptions for diagnosis identification."
+  },
+  "hosp.d_icd_procedures": {
+   "source": "mimic-ehrsql",
+   "columns": [
+    "icd_code",
+    "long_title"
+   ],
+   "description": "A mapping of ICD codes to their long descriptions for procedure identification."
+  },
+  "icu.d_items": {
+   "source": "mimic-ehrsql",
+   "columns": [
+    "itemid",
+    "label",
+    "abbreviation",
+    "linksto"
+   ],
+   "description": "A definition of ICU chart items used to label clinical measurements."
+  },
+  "hosp.d_labitems": {
+   "source": "mimic-ehrsql",
+   "columns": [
+    "itemid",
+    "label"
+   ],
+   "description": "A mapping of item IDs to labels for laboratory test identification."
+  },
+  "hosp.diagnoses_icd": {
+   "source": "mimic-ehrsql",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "icd_code",
+    "charttime"
+   ],
+   "description": "A diagnosis assigned to a patient during a specific hospital admission."
+  },
+  "icu.icustays": {
+   "source": "mimic-ehrsql",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "stay_id",
+    "first_careunit",
+    "last_careunit",
+    "intime",
+    "outtime"
+   ],
+   "description": "A record of a patient's stay in an intensive care unit."
+  },
+  "icu.inputevents": {
+   "source": "mimic-ehrsql",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "stay_id",
+    "starttime",
+    "itemid",
+    "totalamount",
+    "totalamountuom"
+   ],
+   "description": "A record of fluids or medications administered to a patient in the ICU."
+  },
+  "hosp.labevents": {
+   "source": "mimic-ehrsql",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "itemid",
+    "charttime",
+    "valuenum",
+    "valueuom"
+   ],
+   "description": "A laboratory test result for a patient at a specific time."
+  },
+  "hosp.microbiologyevents": {
+   "source": "mimic-ehrsql",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "charttime",
+    "spec_type_desc",
+    "test_name",
+    "org_name"
+   ],
+   "description": "A microbiology test result identifying organisms from a patient specimen."
+  },
+  "icu.outputevents": {
+   "source": "mimic-ehrsql",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "stay_id",
+    "charttime",
+    "itemid",
+    "value",
+    "valueuom"
+   ],
+   "description": "A record of fluids removed from a patient in the ICU."
+  },
+  "hosp.patients": {
+   "source": "mimic-ehrsql",
+   "columns": [
+    "subject_id",
+    "gender",
+    "dob",
+    "dod"
+   ],
+   "description": "A unique patient record containing basic demographic information."
+  },
+  "hosp.prescriptions": {
+   "source": "mimic-ehrsql",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "starttime",
+    "stoptime",
+    "drug",
+    "dose_val_rx",
+    "dose_unit_rx",
+    "route"
+   ],
+   "description": "A medication prescription issued to a patient during a hospital stay."
+  },
+  "hosp.procedures_icd": {
+   "source": "mimic-ehrsql",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "icd_code",
+    "charttime"
+   ],
+   "description": "A procedure performed on a patient, identified by an ICD code."
+  },
+  "hosp.transfers": {
+   "source": "mimic-ehrsql",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "transfer_id",
+    "eventtype",
+    "careunit",
+    "intime",
+    "outtime"
+   ],
+   "description": "A record of a patient moving between different care units."
+  },
+  "hosp.d_hcpcs": {
+   "source": "mimic-iv",
+   "columns": [
+    "code",
+    "category",
+    "long_description",
+    "short_description"
+   ],
+   "description": "A reference table for HCPCS codes and their descriptions."
+  },
+  "hosp.drgcodes": {
+   "source": "mimic-iv",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "drg_type",
+    "drg_code",
+    "description",
+    "drg_severity",
+    "drg_mortality"
+   ],
+   "description": "Diagnosis Related Group codes used for hospital reimbursement and classification."
+  },
+  "hosp.emar_detail": {
+   "source": "mimic-iv",
+   "columns": [
+    "subject_id",
+    "emar_id",
+    "emar_seq",
+    "parent_field_ordinal",
+    "administration_type",
+    "pharmacy_id",
+    "barcode_type",
+    "reason_for_no_barcode",
+    "complete_dose_not_given",
+    "dose_due",
+    "dose_due_unit",
+    "dose_given",
+    "dose_given_unit",
+    "will_remainder_of_dose_be_given",
+    "product_amount_given",
+    "product_unit",
+    "product_code",
+    "product_description",
+    "product_description_other",
+    "prior_infusion_rate",
+    "infusion_rate",
+    "infusion_rate_adjustment",
+    "infusion_rate_adjustment_amount",
+    "infusion_rate_unit",
+    "route",
+    "infusion_complete",
+    "completion_interval",
+    "new_iv_bag_hung",
+    "continued_infusion_in_other_location",
+    "restart_interval",
+    "side",
+    "site",
+    "non_formulary_visual_verification"
+   ],
+   "description": "Detailed electronic medication administration records for tracking drug delivery."
+  },
+  "hosp.emar": {
+   "source": "mimic-iv",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "emar_id",
+    "emar_seq",
+    "poe_id",
+    "pharmacy_id",
+    "enter_provider_id",
+    "charttime",
+    "medication",
+    "event_txt",
+    "scheduletime",
+    "storetime"
+   ],
+   "description": "A single medication administration event used to track when and what medications were given to patients."
+  },
+  "hosp.hcpcsevents": {
+   "source": "mimic-iv",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "chartdate",
+    "hcpcs_cd",
+    "seq_num",
+    "short_description"
+   ],
+   "description": "A healthcare common procedure coding event used to record procedures performed during a hospital admission."
+  },
+  "hosp.omr": {
+   "source": "mimic-iv",
+   "columns": [
+    "subject_id",
+    "chartdate",
+    "seq_num",
+    "result_name",
+    "result_value"
+   ],
+   "description": "A single outpatient medical record result used to track clinical test results over time."
+  },
+  "hosp.pharmacy": {
+   "source": "mimic-iv",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "pharmacy_id",
+    "poe_id",
+    "starttime",
+    "stoptime",
+    "medication",
+    "proc_type",
+    "status",
+    "entertime",
+    "verifiedtime",
+    "route",
+    "frequency",
+    "disp_sched",
+    "infusion_type",
+    "sliding_scale",
+    "lockout_interval",
+    "basal_rate",
+    "one_hr_max",
+    "doses_per_24_hrs",
+    "duration",
+    "duration_interval",
+    "expiration_value",
+    "expiration_unit",
+    "expirationdate",
+    "dispensation",
+    "fill_quantity"
+   ],
+   "description": "A pharmacy order record used to manage medication dispensation, dosing, and administration schedules."
+  },
+  "hosp.poe_detail": {
+   "source": "mimic-iv",
+   "columns": [
+    "poe_id",
+    "poe_seq",
+    "subject_id",
+    "field_name",
+    "field_value"
+   ],
+   "description": "A specific field value for a provider order entry used to provide detailed order specifications."
+  },
+  "hosp.poe": {
+   "source": "mimic-iv",
+   "columns": [
+    "poe_id",
+    "poe_seq",
+    "subject_id",
+    "hadm_id",
+    "ordertime",
+    "order_type",
+    "order_subtype",
+    "transaction_type",
+    "discontinue_of_poe_id",
+    "discontinued_by_poe_id",
+    "order_provider_id",
+    "order_status"
+   ],
+   "description": "A provider order entry record used to track the creation and status of medical orders."
+  },
+  "hosp.provider": {
+   "source": "mimic-iv",
+   "columns": [
+    "provider_id"
+   ],
+   "description": "A unique provider identifier used to maintain a registry of healthcare providers."
+  },
+  "hosp.services": {
+   "source": "mimic-iv",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "transfertime",
+    "prev_service",
+    "curr_service"
+   ],
+   "description": "A patient service transfer event used to track movements between different hospital departments."
+  },
+  "icu.caregiver": {
+   "source": "mimic-iv",
+   "columns": [
+    "caregiver_id"
+   ],
+   "description": "A unique caregiver identifier used to maintain a registry of ICU staff."
+  },
+  "icu.datetimeevents": {
+   "source": "mimic-iv",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "stay_id",
+    "caregiver_id",
+    "charttime",
+    "storetime",
+    "itemid",
+    "value",
+    "valueuom",
+    "warning"
+   ],
+   "description": "A time-stamped clinical observation in the ICU used to track patient vitals and measurements."
+  },
+  "icu.ingredientevents": {
+   "source": "mimic-iv",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "stay_id",
+    "caregiver_id",
+    "starttime",
+    "endtime",
+    "storetime",
+    "itemid",
+    "amount",
+    "amountuom",
+    "rate",
+    "rateuom",
+    "orderid",
+    "linkorderid",
+    "statusdescription",
+    "originalamount",
+    "originalrate"
+   ],
+   "description": "A record of a specific ingredient administered in the ICU used to track medication components."
+  },
+  "icu.procedureevents": {
+   "source": "mimic-iv",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "stay_id",
+    "caregiver_id",
+    "starttime",
+    "endtime",
+    "storetime",
+    "itemid",
+    "value",
+    "valueuom",
+    "location",
+    "locationcategory",
+    "orderid",
+    "linkorderid",
+    "ordercategoryname",
+    "ordercategorydescription",
+    "patientweight",
+    "isopenbag",
+    "continueinnextdept",
+    "statusdescription",
+    "originalamount",
+    "originalrate"
+   ],
+   "description": "An ICU procedure event used to record the timing and details of interventions performed."
+  },
+  "ed.diagnosis": {
+   "source": "mimic-iv",
+   "columns": [
+    "subject_id",
+    "stay_id",
+    "seq_num",
+    "icd_code",
+    "icd_version",
+    "icd_title"
+   ],
+   "description": "An emergency department diagnosis record used to track ICD codes assigned to a patient stay."
+  },
+  "ed.edstays": {
+   "source": "mimic-iv",
+   "columns": [
+    "subject_id",
+    "hadm_id",
+    "stay_id",
+    "intime",
+    "outtime",
+    "gender",
+    "race",
+    "arrival_transport",
+    "disposition"
+   ],
+   "description": "A single emergency department visit used to track patient demographics and admission/discharge times."
+  },
+  "ed.medrecon": {
+   "source": "mimic-iv",
+   "columns": [
+    "subject_id",
+    "stay_id",
+    "charttime",
+    "name",
+    "gsn",
+    "ndc",
+    "etc_rn",
+    "etccode",
+    "etcdescription"
+   ],
+   "description": "A medication reconciliation entry used to verify medications a patient is taking upon ED arrival."
+  },
+  "ed.pyxis": {
+   "source": "mimic-iv",
+   "columns": [
+    "subject_id",
+    "stay_id",
+    "charttime",
+    "med_rn",
+    "name",
+    "gsn_rn",
+    "gsn"
+   ],
+   "description": "A medication retrieval event from a Pyxis machine used to track ED drug dispensing."
+  },
+  "ed.triage": {
+   "source": "mimic-iv",
+   "columns": [
+    "subject_id",
+    "stay_id",
+    "temperature",
+    "heartrate",
+    "resprate",
+    "o2sat",
+    "sbp",
+    "dbp",
+    "pain",
+    "acuity",
+    "chiefcomplaint"
+   ],
+   "description": "A patient's initial triage assessment used to record vital signs and chief complaints upon arrival."
+  },
+  "ed.vitalsign": {
+   "source": "mimic-iv",
+   "columns": [
+    "subject_id",
+    "stay_id",
+    "charttime",
+    "temperature",
+    "heartrate",
+    "resprate",
+    "o2sat",
+    "sbp",
+    "dbp",
+    "rhythm",
+    "pain"
+   ],
+   "description": "A single vital sign measurement in the ED used to monitor patient physiological status."
+  },
+  "note.discharge": {
+   "source": "mimic-iv",
+   "columns": [
+    "note_id",
+    "subject_id",
+    "hadm_id",
+    "note_type",
+    "note_seq",
+    "charttime",
+    "storetime",
+    "text"
+   ],
+   "description": "A discharge summary note used to document the patient's condition and instructions at hospital exit."
+  },
+  "note.radiology": {
+   "source": "mimic-iv",
+   "columns": [
+    "note_id",
+    "subject_id",
+    "hadm_id",
+    "note_type",
+    "note_seq",
+    "charttime",
+    "storetime",
+    "text"
+   ],
+   "description": "A radiology report note used to document findings from medical imaging procedures."
+  },
+  "note.discharge_detail": {
+   "source": "mimic-iv",
+   "columns": [
+    "note_id",
+    "subject_id",
+    "field_name",
+    "field_value",
+    "field_ordinal"
+   ],
+   "description": "One row is a specific field in a discharge note; used to store structured discharge summary data."
+  },
+  "note.radiology_detail": {
+   "source": "mimic-iv",
+   "columns": [
+    "note_id",
+    "subject_id",
+    "field_name",
+    "field_value",
+    "field_ordinal"
+   ],
+   "description": "One row is a specific field in a radiology report; used to store structured radiology note data."
+  },
+  "eicu.admissiondrug": {
+   "source": "eicu",
+   "columns": [
+    "admissiondrugid",
+    "patientunitstayid",
+    "drugoffset",
+    "drugenteredoffset",
+    "drugnotetype",
+    "specialtytype",
+    "usertype",
+    "rxincluded",
+    "writtenineicu",
+    "drugname",
+    "drugdosage",
+    "drugunit",
+    "drugadmitfrequency",
+    "drughiclseqno"
+   ],
+   "description": "One row is a drug administered upon admission; used to track initial medications for ICU patients."
+  },
+  "eicu.admissiondx": {
+   "source": "eicu",
+   "columns": [
+    "admissiondxid",
+    "patientunitstayid",
+    "admitdxenteredoffset",
+    "admitdxpath",
+    "admitdxname",
+    "admitdxtext"
+   ],
+   "description": "One row is a diagnosis at admission; used to record the patient's admitting diagnosis."
+  },
+  "eicu.allergy": {
+   "source": "eicu",
+   "columns": [
+    "allergyid",
+    "patientunitstayid",
+    "allergyoffset",
+    "allergyenteredoffset",
+    "allergynotetype",
+    "specialtytype",
+    "usertype",
+    "rxincluded",
+    "writtenineicu",
+    "drugname",
+    "allergytype",
+    "allergyname",
+    "drughiclseqno"
+   ],
+   "description": "One row is a patient allergy; used to track allergic reactions and sensitivities."
+  },
+  "eicu.apacheapsvar": {
+   "source": "eicu",
+   "columns": [
+    "apacheapsvarid",
+    "patientunitstayid",
+    "intubated",
+    "vent",
+    "dialysis",
+    "eyes",
+    "motor",
+    "verbal",
+    "meds",
+    "urine",
+    "wbc",
+    "temperature",
+    "respiratoryrate",
+    "sodium",
+    "heartrate",
+    "meanbp",
+    "ph",
+    "hematocrit",
+    "creatinine",
+    "albumin",
+    "pao2",
+    "pco2",
+    "bun",
+    "glucose",
+    "bilirubin",
+    "fio2"
+   ],
+   "description": "One row is a set of physiological variables; used to calculate APACHE acute physiology scores."
+  },
+  "eicu.apachepatientresult": {
+   "source": "eicu",
+   "columns": [
+    "apachepatientresultsid",
+    "patientunitstayid",
+    "physicianspeciality",
+    "physicianinterventioncategory",
+    "acutephysiologyscore",
+    "apachescore",
+    "apacheversion",
+    "predictedicumortality",
+    "actualicumortality",
+    "predictediculos",
+    "actualiculos",
+    "predictedhospitalmortality",
+    "actualhospitalmortality",
+    "predictedhospitallos",
+    "actualhospitallos",
+    "preopmi",
+    "preopcardiaccath",
+    "ptcawithin24h",
+    "unabridgedunitlos",
+    "unabridgedhosplos",
+    "actualventdays",
+    "predventdays",
+    "unabridgedactualventdays"
+   ],
+   "description": "One row is a patient's APACHE score results; used to predict mortality and length of stay."
+  },
+  "eicu.apachepredvar": {
+   "source": "eicu",
+   "columns": [
+    "apachepredvarid",
+    "patientunitstayid",
+    "sicuday",
+    "saps3day1",
+    "saps3today",
+    "saps3yesterday",
+    "gender",
+    "teachtype",
+    "region",
+    "bedcount",
+    "admitsource",
+    "graftcount",
+    "meds",
+    "verbal",
+    "motor",
+    "eyes",
+    "age",
+    "admitdiagnosis",
+    "thrombolytics",
+    "diedinhospital",
+    "aids",
+    "hepaticfailure",
+    "lymphoma",
+    "metastaticcancer",
+    "leukemia",
+    "immunosuppression",
+    "cirrhosis",
+    "electivesurgery",
+    "activetx",
+    "readmit",
+    "ima",
+    "midur",
+    "ventday1",
+    "oobventday1",
+    "oobintubday1",
+    "diabetes",
+    "managementsystem",
+    "var03hspxlos",
+    "pao2",
+    "fio2",
+    "ejectfx",
+    "creatinine",
+    "dischargelocation",
+    "visitnumber",
+    "amilocation",
+    "day1meds",
+    "day1verbal",
+    "day1motor",
+    "day1eyes",
+    "day1pao2",
+    "day1fio2"
+   ],
+   "description": "One row is a set of APACHE prediction variables; used to assess patient risk and prognosis."
+  },
+  "eicu.careplancareprovider": {
+   "source": "eicu",
+   "columns": [
+    "cplcareprovderid",
+    "patientunitstayid",
+    "careprovidersaveoffset",
+    "providertype",
+    "specialty",
+    "interventioncategory",
+    "managingphysician",
+    "activeupondischarge"
+   ],
+   "description": "One row is a care provider assigned to a patient; used to track the care team."
+  },
+  "eicu.careplaneol": {
+   "source": "eicu",
+   "columns": [
+    "cpleolid",
+    "patientunitstayid",
+    "cpleolsaveoffset",
+    "cpleoldiscussionoffset",
+    "activeupondischarge"
+   ],
+   "description": "One row is an end-of-life care plan entry; used to document goals and discussions regarding end-of-life."
+  },
+  "eicu.careplangeneral": {
+   "source": "eicu",
+   "columns": [
+    "cplgeneralid",
+    "patientunitstayid",
+    "activeupondischarge",
+    "cplitemoffset",
+    "cplgroup",
+    "cplitemvalue"
+   ],
+   "description": "One row is a general care plan item; used to track general patient care goals and values."
+  },
+  "eicu.careplangoal": {
+   "source": "eicu",
+   "columns": [
+    "cplgoalid",
+    "patientunitstayid",
+    "cplgoaloffset",
+    "cplgoalcategory",
+    "cplgoalvalue",
+    "cplgoalstatus",
+    "activeupondischarge"
+   ],
+   "description": "One row is a specific care goal; used to monitor the status and achievement of patient goals."
+  },
+  "eicu.careplaninfectiousdisease": {
+   "source": "eicu",
+   "columns": [
+    "cplinfectid",
+    "patientunitstayid",
+    "activeupondischarge",
+    "cplinfectdiseaseoffset",
+    "infectdiseasesite",
+    "infectdiseaseassessment",
+    "responsetotherapy",
+    "treatment"
+   ],
+   "description": "One row is an infectious disease care plan; used to track infection sites and treatment responses."
+  },
+  "eicu.customlab": {
+   "source": "eicu",
+   "columns": [
+    "customlabid",
+    "patientunitstayid",
+    "labotheroffset",
+    "labothertypeid",
+    "labothername",
+    "labotherresult",
+    "labothervaluetext"
+   ],
+   "description": "One row is a non-standard lab result; used to store miscellaneous or custom laboratory data."
+  },
+  "eicu.diagnosis": {
+   "source": "eicu",
+   "columns": [
+    "diagnosisid",
+    "patientunitstayid",
+    "activeupondischarge",
+    "diagnosisoffset",
+    "diagnosisstring",
+    "icd9code",
+    "diagnosispriority"
+   ],
+   "description": "One row is a patient diagnosis; used to track medical conditions and ICD-9 codes during stay."
+  },
+  "eicu.hospital": {
+   "source": "eicu",
+   "columns": [
+    "hospitalid",
+    "numbedscategory",
+    "teachingstatus",
+    "region"
+   ],
+   "description": "One row is a hospital facility; used to store hospital characteristics like region and teaching status."
+  },
+  "eicu.infusiondrug": {
+   "source": "eicu",
+   "columns": [
+    "infusiondrugid",
+    "patientunitstayid",
+    "infusionoffset",
+    "drugname",
+    "drugrate",
+    "infusionrate",
+    "drugamount",
+    "volumeoffluid",
+    "patientweight"
+   ],
+   "description": "One row is a drug infusion event; used to track infusion rates, volumes, and drug amounts."
+  },
+  "eicu.intakeoutput": {
+   "source": "eicu",
+   "columns": [
+    "intakeoutputid",
+    "patientunitstayid",
+    "intakeoutputoffset",
+    "intaketotal",
+    "outputtotal",
+    "dialysistotal",
+    "nettotal",
+    "intakeoutputentryoffset",
+    "cellpath",
+    "celllabel",
+    "cellvaluenumeric",
+    "cellvaluetext"
+   ],
+   "description": "One row is a fluid intake/output record; used to monitor patient fluid balance."
+  },
+  "eicu.lab": {
+   "source": "eicu",
+   "columns": [
+    "labid",
+    "patientunitstayid",
+    "labresultoffset",
+    "labtypeid",
+    "labname",
+    "labresult",
+    "labresulttext",
+    "labmeasurenamesystem",
+    "labmeasurenameinterface",
+    "labresultrevisedoffset"
+   ],
+   "description": "One row is a laboratory test result; used to track clinical lab measurements over time."
+  },
+  "eicu.medication": {
+   "source": "eicu",
+   "columns": [
+    "medicationid",
+    "patientunitstayid",
+    "drugorderoffset",
+    "drugstartoffset",
+    "drugivadmixture",
+    "drugordercancelled",
+    "drugname",
+    "drughiclseqno",
+    "dosage",
+    "routeadmin",
+    "frequency",
+    "loadingdose",
+    "prn",
+    "drugstopoffset",
+    "gtc"
+   ],
+   "description": "One row is a medication order; used to track drug administration, dosage, and timing."
+  },
+  "eicu.microlab": {
+   "source": "eicu",
+   "columns": [
+    "microlabid",
+    "patientunitstayid",
+    "culturetakenoffset",
+    "culturesite",
+    "organism",
+    "antibiotic",
+    "sensitivitylevel"
+   ],
+   "description": "One row is a lab culture result; used to track organisms and antibiotic sensitivity per patient stay."
+  },
+  "eicu.note": {
+   "source": "eicu",
+   "columns": [
+    "noteid",
+    "patientunitstayid",
+    "noteoffset",
+    "noteenteredoffset",
+    "notetype",
+    "notepath",
+    "notevalue",
+    "notetext"
+   ],
+   "description": "One row is a clinical note; used to store textual documentation and notes for patient stays."
+  },
+  "eicu.nurseassessment": {
+   "source": "eicu",
+   "columns": [
+    "nurseassessid",
+    "patientunitstayid",
+    "nurseassessoffset",
+    "nurseassessentryoffset",
+    "cellattributepath",
+    "celllabel",
+    "cellattribute",
+    "cellattributevalue"
+   ],
+   "description": "One row is a nurse assessment attribute; used to record specific nursing assessment findings."
+  },
+  "eicu.nursecare": {
+   "source": "eicu",
+   "columns": [
+    "nursecareid",
+    "patientunitstayid",
+    "celllabel",
+    "nursecareoffset",
+    "nursecareentryoffset",
+    "cellattributepath",
+    "cellattribute",
+    "cellattributevalue"
+   ],
+   "description": "One row is a nursing care attribute; used to document care activities and interventions."
+  },
+  "eicu.nursecharting": {
+   "source": "eicu",
+   "columns": [
+    "nursingchartid",
+    "patientunitstayid",
+    "nursingchartoffset",
+    "nursingchartentryoffset",
+    "nursingchartcelltypecat",
+    "nursingchartcelltypevallabel",
+    "nursingchartcelltypevalname",
+    "nursingchartvalue"
+   ],
+   "description": "One row is a nursing chart entry; used to track routine nursing observations and values."
+  },
+  "eicu.pasthistory": {
+   "source": "eicu",
+   "columns": [
+    "pasthistoryid",
+    "patientunitstayid",
+    "pasthistoryoffset",
+    "pasthistoryenteredoffset",
+    "pasthistorynotetype",
+    "pasthistorypath",
+    "pasthistoryvalue",
+    "pasthistoryvaluetext"
+   ],
+   "description": "One row is a past medical history entry; used to document a patient's prior health conditions."
+  },
+  "eicu.patient": {
+   "source": "eicu",
+   "columns": [
+    "patientunitstayid",
+    "patienthealthsystemstayid",
+    "gender",
+    "age",
+    "ethnicity",
+    "hospitalid",
+    "wardid",
+    "apacheadmissiondx",
+    "admissionheight",
+    "hospitaladmittime24",
+    "hospitaladmitoffset",
+    "hospitaladmitsource",
+    "hospitaldischargeyear",
+    "hospitaldischargetime24",
+    "hospitaldischargeoffset",
+    "hospitaldischargelocation",
+    "hospitaldischargestatus",
+    "unittype",
+    "unitadmittime24",
+    "unitadmitsource",
+    "unitvisitnumber",
+    "unitstaytype",
+    "admissionweight",
+    "dischargeweight",
+    "unitdischargetime24",
+    "unitdischargeoffset",
+    "unitdischargelocation",
+    "unitdischargestatus",
+    "uniquepid"
+   ],
+   "description": "One row is a patient unit stay; used for demographic and administrative admission/discharge data."
+  },
+  "eicu.physicalexam": {
+   "source": "eicu",
+   "columns": [
+    "physicalexamid",
+    "patientunitstayid",
+    "physicalexamoffset",
+    "physicalexampath",
+    "physicalexamvalue",
+    "physicalexamtext"
+   ],
+   "description": "One row is a physical exam finding; used to record results of physical examinations."
+  },
+  "eicu.respiratorycare": {
+   "source": "eicu",
+   "columns": [
+    "respcareid",
+    "patientunitstayid",
+    "respcarestatusoffset",
+    "currenthistoryseqnum",
+    "airwaytype",
+    "airwaysize",
+    "airwayposition",
+    "cuffpressure",
+    "ventstartoffset",
+    "ventendoffset",
+    "priorventstartoffset",
+    "priorventendoffset",
+    "apneaparams",
+    "lowexhmvlimit",
+    "hiexhmvlimit",
+    "lowexhtvlimit",
+    "hipeakpreslimit",
+    "lowpeakpreslimit",
+    "hirespratelimit",
+    "lowrespratelimit",
+    "sighpreslimit",
+    "lowironoxlimit",
+    "highironoxlimit",
+    "meanairwaypreslimit",
+    "peeplimit",
+    "cpaplimit",
+    "setapneainterval",
+    "setapneatv",
+    "setapneaippeephigh",
+    "setapnearr",
+    "setapneapeakflow",
+    "setapneainsptime",
+    "setapneaie",
+    "setapneafio2"
+   ],
+   "description": "One row is a respiratory care setting; used to track ventilator parameters and airway management."
+  },
+  "eicu.respiratorycharting": {
+   "source": "eicu",
+   "columns": [
+    "respchartid",
+    "patientunitstayid",
+    "respchartoffset",
+    "respchartentryoffset",
+    "respcharttypecat",
+    "respchartvaluelabel",
+    "respchartvalue"
+   ],
+   "description": "One row is a respiratory chart entry; used to monitor respiratory-related nursing observations."
+  },
+  "eicu.treatment": {
+   "source": "eicu",
+   "columns": [
+    "treatmentid",
+    "patientunitstayid",
+    "treatmentoffset",
+    "treatmentstring",
+    "activeupondischarge"
+   ],
+   "description": "One row is a treatment record; used to track medical treatments administered during a stay."
+  },
+  "eicu.vitalaperiodic": {
+   "source": "eicu",
+   "columns": [
+    "vitalaperiodicid",
+    "patientunitstayid",
+    "observationoffset",
+    "noninvasivesystolic",
+    "noninvasivediastolic",
+    "noninvasivemean",
+    "paop",
+    "cardiacoutput",
+    "cardiacinput",
+    "svr",
+    "svri",
+    "pvr",
+    "pvri"
+   ],
+   "description": "One row is an aperiodic vital sign measurement; used for irregular hemodynamic monitoring."
+  },
+  "eicu.vitalperiodic": {
+   "source": "eicu",
+   "columns": [
+    "vitalperiodicid",
+    "patientunitstayid",
+    "observationoffset",
+    "temperature",
+    "sao2",
+    "heartrate",
+    "respiration",
+    "cvp",
+    "etco2",
+    "systemicsystolic",
+    "systemicdiastolic",
+    "systemicmean",
+    "pasystolic",
+    "padiastolic",
+    "pamean",
+    "st1",
+    "st2",
+    "st3",
+    "icp"
+   ],
+   "description": "One row is a periodic vital sign measurement; used for routine monitoring of patient vitals."
+  },
+  "omop.person": {
+   "source": "omop",
+   "columns": [
+    "person_id",
+    "gender_concept_id",
+    "year_of_birth",
+    "month_of_birth",
+    "day_of_birth",
+    "birth_datetime",
+    "race_concept_id",
+    "ethnicity_concept_id",
+    "location_id",
+    "provider_id",
+    "care_site_id",
+    "person_source_value",
+    "gender_source_value",
+    "gender_source_concept_id",
+    "race_source_value",
+    "race_source_concept_id",
+    "ethnicity_source_value",
+    "ethnicity_source_concept_id"
+   ],
+   "description": "One row is a patient; used to store demographic information and identifiers."
+  },
+  "omop.observation_period": {
+   "source": "omop",
+   "columns": [
+    "observation_period_id",
+    "person_id",
+    "observation_period_start_date",
+    "observation_period_end_date",
+    "period_type_concept_id"
+   ],
+   "description": "One row is a time interval of observation; used to define when data was collected."
+  },
+  "omop.visit_occurrence": {
+   "source": "omop",
+   "columns": [
+    "visit_occurrence_id",
+    "person_id",
+    "visit_concept_id",
+    "visit_start_date",
+    "visit_start_datetime",
+    "visit_end_date",
+    "visit_end_datetime",
+    "visit_type_concept_id",
+    "provider_id",
+    "care_site_id",
+    "visit_source_value",
+    "visit_source_concept_id",
+    "admitted_from_concept_id",
+    "admitted_from_source_value",
+    "discharged_to_concept_id",
+    "discharged_to_source_value",
+    "preceding_visit_occurrence_id"
+   ],
+   "description": "One row is a healthcare encounter; used to track patient visits to a facility."
+  },
+  "omop.visit_detail": {
+   "source": "omop",
+   "columns": [
+    "visit_detail_id",
+    "person_id",
+    "visit_detail_concept_id",
+    "visit_detail_start_date",
+    "visit_detail_start_datetime",
+    "visit_detail_end_date",
+    "visit_detail_end_datetime",
+    "visit_detail_type_concept_id",
+    "provider_id",
+    "care_site_id",
+    "visit_detail_source_value",
+    "visit_detail_source_concept_id",
+    "admitted_from_concept_id",
+    "admitted_from_source_value",
+    "discharged_to_source_value",
+    "discharged_to_concept_id",
+    "preceding_visit_detail_id",
+    "parent_visit_detail_id",
+    "visit_occurrence_id"
+   ],
+   "description": "One row is a specific detail of a visit; used for granular encounter tracking."
+  },
+  "omop.condition_occurrence": {
+   "source": "omop",
+   "columns": [
+    "condition_occurrence_id",
+    "person_id",
+    "condition_concept_id",
+    "condition_start_date",
+    "condition_start_datetime",
+    "condition_end_date",
+    "condition_end_datetime",
+    "condition_type_concept_id",
+    "condition_status_concept_id",
+    "stop_reason",
+    "provider_id",
+    "visit_occurrence_id",
+    "visit_detail_id",
+    "condition_source_value",
+    "condition_source_concept_id",
+    "condition_status_source_value"
+   ],
+   "description": "One row is a diagnosis or condition; used to track patient health conditions over time."
+  },
+  "omop.drug_exposure": {
+   "source": "omop",
+   "columns": [
+    "drug_exposure_id",
+    "person_id",
+    "drug_concept_id",
+    "drug_exposure_start_date",
+    "drug_exposure_start_datetime",
+    "drug_exposure_end_date",
+    "drug_exposure_end_datetime",
+    "verbatim_end_date",
+    "drug_type_concept_id",
+    "stop_reason",
+    "refills",
+    "quantity",
+    "days_supply",
+    "sig",
+    "route_concept_id",
+    "lot_number",
+    "provider_id",
+    "visit_occurrence_id",
+    "visit_detail_id",
+    "drug_source_value",
+    "drug_source_concept_id",
+    "route_source_value",
+    "dose_unit_source_value"
+   ],
+   "description": "One row is a medication administration; used to track drug prescriptions and usage."
+  },
+  "omop.procedure_occurrence": {
+   "source": "omop",
+   "columns": [
+    "procedure_occurrence_id",
+    "person_id",
+    "procedure_concept_id",
+    "procedure_date",
+    "procedure_datetime",
+    "procedure_end_date",
+    "procedure_end_datetime",
+    "procedure_type_concept_id",
+    "modifier_concept_id",
+    "quantity",
+    "provider_id",
+    "visit_occurrence_id",
+    "visit_detail_id",
+    "procedure_source_value",
+    "procedure_source_concept_id",
+    "modifier_source_value"
+   ],
+   "description": "One row is a medical procedure; used to record procedures performed on a patient."
+  },
+  "omop.device_exposure": {
+   "source": "omop",
+   "columns": [
+    "device_exposure_id",
+    "person_id",
+    "device_concept_id",
+    "device_exposure_start_date",
+    "device_exposure_start_datetime",
+    "device_exposure_end_date",
+    "device_exposure_end_datetime",
+    "device_type_concept_id",
+    "unique_device_id",
+    "production_id",
+    "quantity",
+    "provider_id",
+    "visit_occurrence_id",
+    "visit_detail_id",
+    "device_source_value",
+    "device_source_concept_id",
+    "unit_concept_id",
+    "unit_source_value",
+    "unit_source_concept_id"
+   ],
+   "description": "One row is a person's use of a medical device to track device-related healthcare events."
+  },
+  "omop.measurement": {
+   "source": "omop",
+   "columns": [
+    "measurement_id",
+    "person_id",
+    "measurement_concept_id",
+    "measurement_date",
+    "measurement_datetime",
+    "measurement_time",
+    "measurement_type_concept_id",
+    "operator_concept_id",
+    "value_as_number",
+    "value_as_concept_id",
+    "unit_concept_id",
+    "range_low",
+    "range_high",
+    "provider_id",
+    "visit_occurrence_id",
+    "visit_detail_id",
+    "measurement_source_value",
+    "measurement_source_concept_id",
+    "unit_source_value",
+    "unit_source_concept_id",
+    "value_source_value",
+    "measurement_event_id",
+    "meas_event_field_concept_id"
+   ],
+   "description": "One row is a clinical measurement result used to track quantitative health data over time."
+  },
+  "omop.observation": {
+   "source": "omop",
+   "columns": [
+    "observation_id",
+    "person_id",
+    "observation_concept_id",
+    "observation_date",
+    "observation_datetime",
+    "observation_type_concept_id",
+    "value_as_number",
+    "value_as_string",
+    "value_as_concept_id",
+    "qualifier_concept_id",
+    "unit_concept_id",
+    "provider_id",
+    "visit_occurrence_id",
+    "visit_detail_id",
+    "observation_source_value",
+    "observation_source_concept_id",
+    "unit_source_value",
+    "qualifier_source_value",
+    "value_source_value",
+    "observation_event_id",
+    "obs_event_field_concept_id"
+   ],
+   "description": "One row is a clinical observation used to record non-measurement health findings and events."
+  },
+  "omop.death": {
+   "source": "omop",
+   "columns": [
+    "person_id",
+    "death_date",
+    "death_datetime",
+    "death_type_concept_id",
+    "cause_concept_id",
+    "cause_source_value",
+    "cause_source_concept_id"
+   ],
+   "description": "One row is a person's death record, used to track mortality dates and causes."
+  },
+  "omop.note": {
+   "source": "omop",
+   "columns": [
+    "note_id",
+    "person_id",
+    "note_date",
+    "note_datetime",
+    "note_type_concept_id",
+    "note_class_concept_id",
+    "note_title",
+    "note_text",
+    "encoding_concept_id",
+    "language_concept_id",
+    "provider_id",
+    "visit_occurrence_id",
+    "visit_detail_id",
+    "note_source_value",
+    "note_event_id",
+    "note_event_field_concept_id"
+   ],
+   "description": "One row is a clinical note used to store unstructured text from medical records."
+  },
+  "omop.note_nlp": {
+   "source": "omop",
+   "columns": [
+    "note_nlp_id",
+    "note_id",
+    "section_concept_id",
+    "snippet",
+    "offset",
+    "lexical_variant",
+    "note_nlp_concept_id",
+    "note_nlp_source_concept_id",
+    "nlp_system",
+    "nlp_date",
+    "nlp_datetime",
+    "term_exists",
+    "term_temporal",
+    "term_modifiers"
+   ],
+   "description": "One row is an NLP-extracted concept from a note used for structured text analysis."
+  },
+  "omop.specimen": {
+   "source": "omop",
+   "columns": [
+    "specimen_id",
+    "person_id",
+    "specimen_concept_id",
+    "specimen_type_concept_id",
+    "specimen_date",
+    "specimen_datetime",
+    "quantity",
+    "unit_concept_id",
+    "anatomic_site_concept_id",
+    "disease_status_concept_id",
+    "specimen_source_id",
+    "specimen_source_value",
+    "unit_source_value",
+    "anatomic_site_source_value",
+    "disease_status_source_value"
+   ],
+   "description": "One row is a collected biological specimen used to track sample origins and types."
+  },
+  "omop.fact_relationship": {
+   "source": "omop",
+   "columns": [
+    "domain_concept_id_1",
+    "fact_id_1",
+    "domain_concept_id_2",
+    "fact_id_2",
+    "relationship_concept_id"
+   ],
+   "description": "One row is a relationship between two clinical facts used to link related health data."
+  },
+  "omop.location": {
+   "source": "omop",
+   "columns": [
+    "location_id",
+    "address_1",
+    "address_2",
+    "city",
+    "state",
+    "zip",
+    "county",
+    "location_source_value",
+    "country_concept_id",
+    "country_source_value",
+    "latitude",
+    "longitude"
+   ],
+   "description": "One row is a physical address used to identify the geographic location of sites."
+  },
+  "omop.care_site": {
+   "source": "omop",
+   "columns": [
+    "care_site_id",
+    "care_site_name",
+    "place_of_service_concept_id",
+    "location_id",
+    "care_site_source_value",
+    "place_of_service_source_value"
+   ],
+   "description": "One row is a healthcare facility used to identify where medical services are provided."
+  },
+  "omop.provider": {
+   "source": "omop",
+   "columns": [
+    "provider_id",
+    "provider_name",
+    "npi",
+    "dea",
+    "specialty_concept_id",
+    "care_site_id",
+    "year_of_birth",
+    "gender_concept_id",
+    "provider_source_value",
+    "specialty_source_value",
+    "specialty_source_concept_id",
+    "gender_source_value",
+    "gender_source_concept_id"
+   ],
+   "description": "One row is a healthcare provider used to track clinician identities and specialties."
+  },
+  "omop.payer_plan_period": {
+   "source": "omop",
+   "columns": [
+    "payer_plan_period_id",
+    "person_id",
+    "payer_plan_period_start_date",
+    "payer_plan_period_end_date",
+    "payer_concept_id",
+    "payer_source_value",
+    "payer_source_concept_id",
+    "plan_concept_id",
+    "plan_source_value",
+    "plan_source_concept_id",
+    "sponsor_concept_id",
+    "sponsor_source_value",
+    "sponsor_source_concept_id",
+    "family_source_value",
+    "stop_reason_concept_id",
+    "stop_reason_source_value",
+    "stop_reason_source_concept_id"
+   ],
+   "description": "One row is a person's insurance coverage period used to track payer and plan details."
+  },
+  "omop.cost": {
+   "source": "omop",
+   "columns": [
+    "cost_id",
+    "cost_event_id",
+    "cost_domain_id",
+    "cost_type_concept_id",
+    "currency_concept_id",
+    "total_charge",
+    "total_cost",
+    "total_paid",
+    "paid_by_payer",
+    "paid_by_patient",
+    "paid_patient_copay",
+    "paid_patient_coinsurance",
+    "paid_patient_deductible",
+    "paid_by_primary",
+    "paid_ingredient_cost",
+    "paid_dispensing_fee",
+    "payer_plan_period_id",
+    "amount_allowed",
+    "revenue_code_concept_id",
+    "revenue_code_source_value",
+    "drg_concept_id",
+    "drg_source_value"
+   ],
+   "description": "One row is a financial transaction used to track healthcare charges and payments."
+  },
+  "omop.drug_era": {
+   "source": "omop",
+   "columns": [
+    "drug_era_id",
+    "person_id",
+    "drug_concept_id",
+    "drug_era_start_date",
+    "drug_era_end_date",
+    "drug_exposure_count",
+    "gap_days"
+   ],
+   "description": "One row is a continuous period of drug use used to track medication adherence."
+  },
+  "omop.dose_era": {
+   "source": "omop",
+   "columns": [
+    "dose_era_id",
+    "person_id",
+    "drug_concept_id",
+    "unit_concept_id",
+    "dose_value",
+    "dose_era_start_date",
+    "dose_era_end_date"
+   ],
+   "description": "One row is a period of a specific drug dose used to track dosage duration."
+  },
+  "omop.condition_era": {
+   "source": "omop",
+   "columns": [
+    "condition_era_id",
+    "person_id",
+    "condition_concept_id",
+    "condition_era_start_date",
+    "condition_era_end_date",
+    "condition_occurrence_count"
+   ],
+   "description": "One row is a continuous period of a medical condition used to track disease duration."
+  },
+  "omop.episode": {
+   "source": "omop",
+   "columns": [
+    "episode_id",
+    "person_id",
+    "episode_concept_id",
+    "episode_start_date",
+    "episode_start_datetime",
+    "episode_end_date",
+    "episode_end_datetime",
+    "episode_parent_id",
+    "episode_number",
+    "episode_object_concept_id",
+    "episode_type_concept_id",
+    "episode_source_value",
+    "episode_source_concept_id"
+   ],
+   "description": "One row is a clinical episode used to group related healthcare events over time."
+  },
+  "omop.episode_event": {
+   "source": "omop",
+   "columns": [
+    "episode_id",
+    "event_id",
+    "episode_event_field_concept_id"
+   ],
+   "description": "One row links a specific clinical event to a broader healthcare episode."
+  },
+  "omop.metadata": {
+   "source": "omop",
+   "columns": [
+    "metadata_id",
+    "metadata_concept_id",
+    "metadata_type_concept_id",
+    "name",
+    "value_as_string",
+    "value_as_concept_id",
+    "value_as_number",
+    "metadata_date",
+    "metadata_datetime"
+   ],
+   "description": "One row is a metadata entry used to describe the dataset's properties and versioning."
+  },
+  "omop.cdm_source": {
+   "source": "omop",
+   "columns": [
+    "cdm_source_name",
+    "cdm_source_abbreviation",
+    "cdm_holder",
+    "source_description",
+    "source_documentation_reference",
+    "cdm_etl_reference",
+    "source_release_date",
+    "cdm_release_date",
+    "cdm_version",
+    "cdm_version_concept_id",
+    "vocabulary_version"
+   ],
+   "description": "One row describes the source data and ETL process used to populate the CDM."
+  },
+  "omop.concept": {
+   "source": "omop",
+   "columns": [
+    "concept_id",
+    "concept_name",
+    "domain_id",
+    "vocabulary_id",
+    "concept_class_id",
+    "standard_concept",
+    "concept_code",
+    "valid_start_date",
+    "valid_end_date",
+    "invalid_reason"
+   ],
+   "description": "A single medical or clinical concept used to standardize healthcare terminology."
+  },
+  "omop.vocabulary": {
+   "source": "omop",
+   "columns": [
+    "vocabulary_id",
+    "vocabulary_name",
+    "vocabulary_reference",
+    "vocabulary_version",
+    "vocabulary_concept_id"
+   ],
+   "description": "A specific terminology system or dictionary used to categorize concepts."
+  },
+  "omop.domain": {
+   "source": "omop",
+   "columns": [
+    "domain_id",
+    "domain_name",
+    "domain_concept_id"
+   ],
+   "description": "A high-level category of concepts, such as drugs or procedures."
+  },
+  "omop.concept_class": {
+   "source": "omop",
+   "columns": [
+    "concept_class_id",
+    "concept_class_name",
+    "concept_class_concept_id"
+   ],
+   "description": "A classification of concepts based on their semantic meaning."
+  },
+  "omop.concept_relationship": {
+   "source": "omop",
+   "columns": [
+    "concept_id_1",
+    "concept_id_2",
+    "relationship_id",
+    "valid_start_date",
+    "valid_end_date",
+    "invalid_reason"
+   ],
+   "description": "A defined link or association between two specific concepts."
+  },
+  "omop.relationship": {
+   "source": "omop",
+   "columns": [
+    "relationship_id",
+    "relationship_name",
+    "is_hierarchical",
+    "defines_ancestry",
+    "reverse_relationship_id",
+    "relationship_concept_id"
+   ],
+   "description": "A type of relationship used to connect concepts in the system."
+  },
+  "omop.concept_synonym": {
+   "source": "omop",
+   "columns": [
+    "concept_id",
+    "concept_synonym_name",
+    "language_concept_id"
+   ],
+   "description": "An alternative name or synonym for a specific concept."
+  },
+  "omop.concept_ancestor": {
+   "source": "omop",
+   "columns": [
+    "ancestor_concept_id",
+    "descendant_concept_id",
+    "min_levels_of_separation",
+    "max_levels_of_separation"
+   ],
+   "description": "A hierarchical link between a parent concept and its descendant."
+  },
+  "omop.source_to_concept_map": {
+   "source": "omop",
+   "columns": [
+    "source_code",
+    "source_concept_id",
+    "source_vocabulary_id",
+    "source_code_description",
+    "target_concept_id",
+    "target_vocabulary_id",
+    "valid_start_date",
+    "valid_end_date",
+    "invalid_reason"
+   ],
+   "description": "A mapping between a source code and a standardized concept."
+  },
+  "omop.drug_strength": {
+   "source": "omop",
+   "columns": [
+    "drug_concept_id",
+    "ingredient_concept_id",
+    "amount_value",
+    "amount_unit_concept_id",
+    "numerator_value",
+    "numerator_unit_concept_id",
+    "denominator_value",
+    "denominator_unit_concept_id",
+    "box_size",
+    "valid_start_date",
+    "valid_end_date",
+    "invalid_reason"
+   ],
+   "description": "The dosage and ingredient details for a specific drug concept."
+  },
+  "omop.cohort": {
+   "source": "omop",
+   "columns": [
+    "cohort_definition_id",
+    "subject_id",
+    "cohort_start_date",
+    "cohort_end_date"
+   ],
+   "description": "A subject's membership and timeframe within a defined patient group."
+  },
+  "omop.cohort_definition": {
+   "source": "omop",
+   "columns": [
+    "cohort_definition_id",
+    "cohort_definition_name",
+    "cohort_definition_description",
+    "definition_type_concept_id",
+    "cohort_definition_syntax",
+    "subject_concept_id",
+    "cohort_initiation_date"
+   ],
+   "description": "The criteria and metadata used to define a specific patient cohort."
+  },
+  "music_2.songs": {
+   "source": "spider",
+   "columns": [
+    "songid",
+    "title"
+   ],
+   "description": "A unique song and its title."
+  },
+  "music_2.albums": {
+   "source": "spider",
+   "columns": [
+    "aid",
+    "title",
+    "year",
+    "label",
+    "type"
+   ],
+   "description": "A music album with its title, release year, label, and type."
+  },
+  "music_2.band": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "firstname",
+    "lastname"
+   ],
+   "description": "A band member's personal identification and name."
+  },
+  "music_2.instruments": {
+   "source": "spider",
+   "columns": [
+    "songid",
+    "bandmateid",
+    "instrument"
+   ],
+   "description": "The instrument played by a specific band member on a song."
+  },
+  "music_2.performance": {
+   "source": "spider",
+   "columns": [
+    "songid",
+    "bandmate",
+    "stageposition"
+   ],
+   "description": "A band member's stage position during a specific song performance."
+  },
+  "music_2.tracklists": {
+   "source": "spider",
+   "columns": [
+    "albumid",
+    "position",
+    "songid"
+   ],
+   "description": "The ordered position of a song within a specific album."
+  },
+  "music_2.vocals": {
+   "source": "spider",
+   "columns": [
+    "songid",
+    "bandmate",
+    "type"
+   ],
+   "description": "The type of vocal contribution by a band member on a song."
+  },
+  "e_learning.course_authors_and_tutors": {
+   "source": "spider",
+   "columns": [
+    "author_id",
+    "author_tutor_atb",
+    "login_name",
+    "password",
+    "personal_name",
+    "middle_name",
+    "family_name",
+    "gender_mf",
+    "address_line_1"
+   ],
+   "description": "A course author or tutor's account and personal contact information."
+  },
+  "e_learning.students": {
+   "source": "spider",
+   "columns": [
+    "student_id",
+    "date_of_registration",
+    "date_of_latest_logon",
+    "login_name",
+    "password",
+    "personal_name",
+    "middle_name",
+    "family_name"
+   ],
+   "description": "A single student's profile and login credentials for the e-learning platform."
+  },
+  "e_learning.subjects": {
+   "source": "spider",
+   "columns": [
+    "subject_id",
+    "subject_name"
+   ],
+   "description": "A specific academic subject used to categorize various courses."
+  },
+  "e_learning.courses": {
+   "source": "spider",
+   "columns": [
+    "course_id",
+    "author_id",
+    "subject_id",
+    "course_name",
+    "course_description"
+   ],
+   "description": "A course's details, including its name, description, and associated subject."
+  },
+  "e_learning.student_course_enrolment": {
+   "source": "spider",
+   "columns": [
+    "registration_id",
+    "student_id",
+    "course_id",
+    "date_of_enrolment",
+    "date_of_completion"
+   ],
+   "description": "A record of a student enrolling in and completing a specific course."
+  },
+  "e_learning.student_tests_taken": {
+   "source": "spider",
+   "columns": [
+    "registration_id",
+    "date_test_taken",
+    "test_result"
+   ],
+   "description": "A record of a specific test attempt and the result achieved by a student."
+  },
+  "sakila_1.actor": {
+   "source": "spider",
+   "columns": [
+    "actor_id",
+    "first_name",
+    "last_name",
+    "last_update"
+   ],
+   "description": "An actor's personal details and their record in the system."
+  },
+  "sakila_1.address": {
+   "source": "spider",
+   "columns": [
+    "address_id",
+    "address",
+    "address2",
+    "district",
+    "city_id",
+    "postal_code",
+    "phone",
+    "last_update"
+   ],
+   "description": "A physical address location associated with customers, staff, or stores."
+  },
+  "sakila_1.category": {
+   "source": "spider",
+   "columns": [
+    "category_id",
+    "name",
+    "last_update"
+   ],
+   "description": "A film category used to classify movies by genre."
+  },
+  "sakila_1.city": {
+   "source": "spider",
+   "columns": [
+    "city_id",
+    "city",
+    "country_id",
+    "last_update"
+   ],
+   "description": "A city and its corresponding country for geographic tracking."
+  },
+  "sakila_1.country": {
+   "source": "spider",
+   "columns": [
+    "country_id",
+    "country",
+    "last_update"
+   ],
+   "description": "A country name used for geographic organization of cities."
+  },
+  "sakila_1.customer": {
+   "source": "spider",
+   "columns": [
+    "customer_id",
+    "store_id",
+    "first_name",
+    "last_name",
+    "email",
+    "address_id",
+    "active",
+    "create_date",
+    "last_update"
+   ],
+   "description": "A customer's personal information and their account status."
+  },
+  "sakila_1.film": {
+   "source": "spider",
+   "columns": [
+    "film_id",
+    "title",
+    "description",
+    "release_year",
+    "language_id",
+    "original_language_id",
+    "rental_duration",
+    "rental_rate",
+    "length",
+    "replacement_cost",
+    "rating",
+    "special_features",
+    "last_update"
+   ],
+   "description": "A movie's detailed information, including title, rating, and rental terms."
+  },
+  "sakila_1.film_actor": {
+   "source": "spider",
+   "columns": [
+    "actor_id",
+    "film_id",
+    "last_update"
+   ],
+   "description": "A mapping that links a specific actor to a film they appeared in."
+  },
+  "sakila_1.film_category": {
+   "source": "spider",
+   "columns": [
+    "film_id",
+    "category_id",
+    "last_update"
+   ],
+   "description": "A mapping that assigns a film to a specific category."
+  },
+  "sakila_1.film_text": {
+   "source": "spider",
+   "columns": [
+    "film_id",
+    "title",
+    "description"
+   ],
+   "description": "A searchable text record of a film's title and description."
+  },
+  "sakila_1.inventory": {
+   "source": "spider",
+   "columns": [
+    "inventory_id",
+    "film_id",
+    "store_id",
+    "last_update"
+   ],
+   "description": "A specific physical copy of a film available at a particular store."
+  },
+  "sakila_1.language": {
+   "source": "spider",
+   "columns": [
+    "language_id",
+    "name",
+    "last_update"
+   ],
+   "description": "A language name used to identify the language of films."
+  },
+  "sakila_1.payment": {
+   "source": "spider",
+   "columns": [
+    "payment_id",
+    "customer_id",
+    "staff_id",
+    "rental_id",
+    "amount",
+    "payment_date",
+    "last_update"
+   ],
+   "description": "A financial transaction record for a rental payment made by a customer."
+  },
+  "sakila_1.rental": {
+   "source": "spider",
+   "columns": [
+    "rental_id",
+    "rental_date",
+    "inventory_id",
+    "customer_id",
+    "return_date",
+    "staff_id",
+    "last_update"
+   ],
+   "description": "A record of a film rental transaction, including dates and customer details."
+  },
+  "sakila_1.staff": {
+   "source": "spider",
+   "columns": [
+    "staff_id",
+    "first_name",
+    "last_name",
+    "address_id",
+    "picture",
+    "email",
+    "store_id",
+    "active",
+    "username",
+    "password",
+    "last_update"
+   ],
+   "description": "An employee's personal and professional details for store management."
+  },
+  "sakila_1.store": {
+   "source": "spider",
+   "columns": [
+    "store_id",
+    "manager_staff_id",
+    "address_id",
+    "last_update"
+   ],
+   "description": "A store location and its manager, used to track physical store details."
+  },
+  "company_employee.people": {
+   "source": "spider",
+   "columns": [
+    "people_id",
+    "age",
+    "name",
+    "nationality",
+    "graduation_college"
+   ],
+   "description": "An individual person's personal details, used to maintain a directory of people."
+  },
+  "company_employee.company": {
+   "source": "spider",
+   "columns": [
+    "company_id",
+    "name",
+    "headquarters",
+    "industry",
+    "sales_in_billion",
+    "profits_in_billion",
+    "assets_in_billion",
+    "market_value_in_billion"
+   ],
+   "description": "A company's financial and industry data, used to track corporate profiles."
+  },
+  "company_employee.employment": {
+   "source": "spider",
+   "columns": [
+    "company_id",
+    "people_id",
+    "year_working"
+   ],
+   "description": "A person's employment record at a company, used to link people to employers."
+  },
+  "concert_singer.stadium": {
+   "source": "spider",
+   "columns": [
+    "stadium_id",
+    "location",
+    "name",
+    "capacity",
+    "highest",
+    "lowest",
+    "average"
+   ],
+   "description": "A stadium's location and capacity, used to manage concert venue information."
+  },
+  "concert_singer.singer": {
+   "source": "spider",
+   "columns": [
+    "singer_id",
+    "name",
+    "country",
+    "song_name",
+    "song_release_year",
+    "age",
+    "is_male"
+   ],
+   "description": "A singer's personal and song details, used to maintain a database of artists."
+  },
+  "concert_singer.concert": {
+   "source": "spider",
+   "columns": [
+    "concert_id",
+    "concert_name",
+    "theme",
+    "stadium_id",
+    "year"
+   ],
+   "description": "A specific concert event and its venue, used to track scheduled performances."
+  },
+  "concert_singer.singer_in_concert": {
+   "source": "spider",
+   "columns": [
+    "concert_id",
+    "singer_id"
+   ],
+   "description": "A singer's participation in a concert, used to map artists to events."
+  },
+  "inn_1.rooms": {
+   "source": "spider",
+   "columns": [
+    "roomid",
+    "roomname",
+    "beds",
+    "bedtype",
+    "maxoccupancy",
+    "baseprice",
+    "decor"
+   ],
+   "description": "A hotel room's specifications and pricing, used to manage room inventory."
+  },
+  "inn_1.reservations": {
+   "source": "spider",
+   "columns": [
+    "code",
+    "room",
+    "checkin",
+    "checkout",
+    "rate",
+    "lastname",
+    "firstname",
+    "adults",
+    "kids"
+   ],
+   "description": "A guest's room booking details, used to track hotel reservations."
+  },
+  "student_1.list": {
+   "source": "spider",
+   "columns": [
+    "lastname",
+    "firstname",
+    "grade",
+    "classroom"
+   ],
+   "description": "A student's name and classroom assignment, used to maintain student rosters."
+  },
+  "student_1.teachers": {
+   "source": "spider",
+   "columns": [
+    "lastname",
+    "firstname",
+    "classroom"
+   ],
+   "description": "A teacher's name and assigned classroom, used to track faculty assignments."
+  },
+  "tvshow.tv_channel": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "series_name",
+    "country",
+    "language",
+    "content",
+    "pixel_aspect_ratio_par",
+    "hight_definition_tv",
+    "pay_per_view_ppv",
+    "package_option"
+   ],
+   "description": "A television channel's profile and technical specs, used to manage channel data."
+  },
+  "tvshow.tv_series": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "episode",
+    "air_date",
+    "rating",
+    "share",
+    "18_49_rating_share",
+    "viewers_m",
+    "weekly_rank",
+    "channel"
+   ],
+   "description": "A TV series episode's ratings and viewership, used to track show performance."
+  },
+  "tvshow.cartoon": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "title",
+    "directed_by",
+    "written_by",
+    "original_air_date",
+    "production_code",
+    "channel"
+   ],
+   "description": "A cartoon's production and airing details, used to catalog animated shows."
+  },
+  "cre_docs_and_epenses.ref_document_types": {
+   "source": "spider",
+   "columns": [
+    "document_type_code",
+    "document_type_name",
+    "document_type_description"
+   ],
+   "description": "A type of document and its description, used as a reference for document classification."
+  },
+  "cre_docs_and_epenses.ref_budget_codes": {
+   "source": "spider",
+   "columns": [
+    "budget_type_code",
+    "budget_type_description"
+   ],
+   "description": "A budget category and its description, used as a reference for financial coding."
+  },
+  "cre_docs_and_epenses.projects": {
+   "source": "spider",
+   "columns": [
+    "project_id",
+    "project_details"
+   ],
+   "description": "A project's identification and details, used to track organizational projects."
+  },
+  "cre_docs_and_epenses.documents": {
+   "source": "spider",
+   "columns": [
+    "document_id",
+    "document_type_code",
+    "project_id",
+    "document_date",
+    "document_name",
+    "document_description",
+    "other_details"
+   ],
+   "description": "A specific document linked to a project, used to manage project documentation."
+  },
+  "cre_docs_and_epenses.statements": {
+   "source": "spider",
+   "columns": [
+    "statement_id",
+    "statement_details"
+   ],
+   "description": "A financial or official statement's details, used to record formal statements."
+  },
+  "cre_docs_and_epenses.documents_with_expenses": {
+   "source": "spider",
+   "columns": [
+    "document_id",
+    "budget_type_code",
+    "document_details"
+   ],
+   "description": "A document with associated expense details, used to track budget-related expenditures."
+  },
+  "cre_docs_and_epenses.accounts": {
+   "source": "spider",
+   "columns": [
+    "account_id",
+    "statement_id",
+    "account_details"
+   ],
+   "description": "A financial account linked to a statement, used for managing account details."
+  },
+  "flight_4.routes": {
+   "source": "spider",
+   "columns": [
+    "rid",
+    "dst_apid",
+    "dst_ap",
+    "src_apid",
+    "src_ap",
+    "alid",
+    "airline",
+    "codeshare"
+   ],
+   "description": "A flight route between two airports by an airline, used for flight scheduling."
+  },
+  "flight_4.airports": {
+   "source": "spider",
+   "columns": [
+    "apid",
+    "name",
+    "city",
+    "country",
+    "x",
+    "y",
+    "elevation",
+    "iata",
+    "icao"
+   ],
+   "description": "An airport with its location and codes, used to identify flight terminals."
+  },
+  "flight_4.airlines": {
+   "source": "spider",
+   "columns": [
+    "alid",
+    "name",
+    "iata",
+    "icao",
+    "callsign",
+    "country",
+    "active"
+   ],
+   "description": "An airline company with its identification codes, used to manage carrier information."
+  },
+  "assets_maintenance.third_party_companies": {
+   "source": "spider",
+   "columns": [
+    "company_id",
+    "company_type",
+    "company_name",
+    "company_address",
+    "other_company_details"
+   ],
+   "description": "A third-party company providing services, used to track external service providers."
+  },
+  "assets_maintenance.maintenance_contracts": {
+   "source": "spider",
+   "columns": [
+    "maintenance_contract_id",
+    "maintenance_contract_company_id",
+    "contract_start_date",
+    "contract_end_date",
+    "other_contract_details"
+   ],
+   "description": "A maintenance contract with a company, used to manage service agreement periods."
+  },
+  "assets_maintenance.parts": {
+   "source": "spider",
+   "columns": [
+    "part_id",
+    "part_name",
+    "chargeable_yn",
+    "chargeable_amount",
+    "other_part_details"
+   ],
+   "description": "A replacement part with its cost, used to manage asset components."
+  },
+  "assets_maintenance.skills": {
+   "source": "spider",
+   "columns": [
+    "skill_id",
+    "skill_code",
+    "skill_description"
+   ],
+   "description": "A specific technical skill, used to categorize engineer capabilities."
+  },
+  "assets_maintenance.staff": {
+   "source": "spider",
+   "columns": [
+    "staff_id",
+    "staff_name",
+    "gender",
+    "other_staff_details"
+   ],
+   "description": "An employee of the organization, used for internal personnel management."
+  },
+  "assets_maintenance.assets": {
+   "source": "spider",
+   "columns": [
+    "asset_id",
+    "maintenance_contract_id",
+    "supplier_company_id",
+    "asset_details",
+    "asset_make",
+    "asset_model",
+    "asset_acquired_date",
+    "asset_disposed_date",
+    "other_asset_details"
+   ],
+   "description": "A physical asset and its procurement details, used for equipment tracking."
+  },
+  "assets_maintenance.asset_parts": {
+   "source": "spider",
+   "columns": [
+    "asset_id",
+    "part_id"
+   ],
+   "description": "A link between an asset and its parts, used to map asset components."
+  },
+  "assets_maintenance.maintenance_engineers": {
+   "source": "spider",
+   "columns": [
+    "engineer_id",
+    "company_id",
+    "first_name",
+    "last_name",
+    "other_details"
+   ],
+   "description": "An external engineer from a company, used to track service personnel."
+  },
+  "assets_maintenance.engineer_skills": {
+   "source": "spider",
+   "columns": [
+    "engineer_id",
+    "skill_id"
+   ],
+   "description": "A skill possessed by an engineer, used for matching engineers to faults."
+  },
+  "assets_maintenance.fault_log": {
+   "source": "spider",
+   "columns": [
+    "fault_log_entry_id",
+    "asset_id",
+    "recorded_by_staff_id",
+    "fault_log_entry_datetime",
+    "fault_description",
+    "other_fault_details"
+   ],
+   "description": "A recorded asset fault, used to track reported equipment issues."
+  },
+  "assets_maintenance.engineer_visits": {
+   "source": "spider",
+   "columns": [
+    "engineer_visit_id",
+    "contact_staff_id",
+    "engineer_id",
+    "fault_log_entry_id",
+    "fault_status",
+    "visit_start_datetime",
+    "visit_end_datetime",
+    "other_visit_details"
+   ],
+   "description": "A service visit by an engineer to fix a fault, used for maintenance tracking."
+  },
+  "assets_maintenance.part_faults": {
+   "source": "spider",
+   "columns": [
+    "part_fault_id",
+    "part_id",
+    "fault_short_name",
+    "fault_description",
+    "other_fault_details"
+   ],
+   "description": "A type of fault associated with a part, used to categorize component failures."
+  },
+  "assets_maintenance.fault_log_parts": {
+   "source": "spider",
+   "columns": [
+    "fault_log_entry_id",
+    "part_fault_id",
+    "fault_status"
+   ],
+   "description": "A specific part fault linked to a log entry, used for diagnostic tracking."
+  },
+  "assets_maintenance.skills_required_to_fix": {
+   "source": "spider",
+   "columns": [
+    "part_fault_id",
+    "skill_id"
+   ],
+   "description": "A skill needed to repair a specific part fault, used for resource planning."
+  },
+  "coffee_shop.shop": {
+   "source": "spider",
+   "columns": [
+    "shop_id",
+    "address",
+    "num_of_staff",
+    "score",
+    "open_year"
+   ],
+   "description": "A coffee shop location with its performance score, used for store management."
+  },
+  "coffee_shop.member": {
+   "source": "spider",
+   "columns": [
+    "member_id",
+    "name",
+    "membership_card",
+    "age",
+    "time_of_purchase",
+    "level_of_membership",
+    "address"
+   ],
+   "description": "A row is a member; used to track customer profiles and membership levels."
+  },
+  "coffee_shop.happy_hour": {
+   "source": "spider",
+   "columns": [
+    "hh_id",
+    "shop_id",
+    "month",
+    "num_of_shaff_in_charge"
+   ],
+   "description": "A row is a happy hour event; used to manage shop staffing and scheduling."
+  },
+  "coffee_shop.happy_hour_member": {
+   "source": "spider",
+   "columns": [
+    "hh_id",
+    "member_id",
+    "total_amount"
+   ],
+   "description": "A row is a member's happy hour visit; used to track spending per event."
+  },
+  "yelp.business": {
+   "source": "spider",
+   "columns": [
+    "bid",
+    "business_id",
+    "name",
+    "full_address",
+    "city",
+    "latitude",
+    "longitude",
+    "review_count",
+    "is_open",
+    "rating",
+    "state"
+   ],
+   "description": "A row is a business; used to store location, rating, and operational status."
+  },
+  "yelp.category": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "business_id",
+    "category_name"
+   ],
+   "description": "A row is a business category; used to classify businesses by type."
+  },
+  "yelp.user": {
+   "source": "spider",
+   "columns": [
+    "uid",
+    "user_id",
+    "name"
+   ],
+   "description": "A row is a user; used to store basic user identity information."
+  },
+  "yelp.checkin": {
+   "source": "spider",
+   "columns": [
+    "cid",
+    "business_id",
+    "count",
+    "day"
+   ],
+   "description": "A row is a daily check-in count for a business; used to track popularity."
+  },
+  "yelp.neighbourhood": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "business_id",
+    "neighbourhood_name"
+   ],
+   "description": "A row is a business's neighborhood; used to map businesses to specific areas."
+  },
+  "yelp.review": {
+   "source": "spider",
+   "columns": [
+    "rid",
+    "business_id",
+    "user_id",
+    "rating",
+    "text",
+    "year",
+    "month"
+   ],
+   "description": "A row is a user review for a business; used to store ratings and feedback."
+  },
+  "yelp.tip": {
+   "source": "spider",
+   "columns": [
+    "tip_id",
+    "business_id",
+    "text",
+    "user_id",
+    "likes",
+    "year",
+    "month"
+   ],
+   "description": "A row is a user tip for a business; used to store short advice and likes."
+  },
+  "pilot_record.aircraft": {
+   "source": "spider",
+   "columns": [
+    "aircraft_id",
+    "order_year",
+    "manufacturer",
+    "model",
+    "fleet_series",
+    "powertrain",
+    "fuel_propulsion"
+   ],
+   "description": "A row is an aircraft; used to store manufacturer and technical specifications."
+  },
+  "pilot_record.pilot": {
+   "source": "spider",
+   "columns": [
+    "pilot_id",
+    "pilot_name",
+    "rank",
+    "age",
+    "nationality",
+    "position",
+    "join_year",
+    "team"
+   ],
+   "description": "A row is a pilot; used to store professional details and team affiliation."
+  },
+  "pilot_record.pilot_record": {
+   "source": "spider",
+   "columns": [
+    "record_id",
+    "pilot_id",
+    "aircraft_id",
+    "date"
+   ],
+   "description": "A row is a flight record; used to link pilots to aircraft on specific dates."
+  },
+  "aircraft.pilot": {
+   "source": "spider",
+   "columns": [
+    "pilot_id",
+    "name",
+    "age"
+   ],
+   "description": "A row is a pilot; used to store basic pilot identity and age."
+  },
+  "aircraft.aircraft": {
+   "source": "spider",
+   "columns": [
+    "aircraft_id",
+    "aircraft",
+    "description",
+    "max_gross_weight",
+    "total_disk_area",
+    "max_disk_loading"
+   ],
+   "description": "A row is an aircraft; used to store technical descriptions and weight limits."
+  },
+  "aircraft.match": {
+   "source": "spider",
+   "columns": [
+    "round",
+    "location",
+    "country",
+    "date",
+    "fastest_qualifying",
+    "winning_pilot",
+    "winning_aircraft"
+   ],
+   "description": "A row is a competition match; used to record winners and qualifying speeds."
+  },
+  "aircraft.airport": {
+   "source": "spider",
+   "columns": [
+    "airport_id",
+    "airport_name",
+    "total_passengers",
+    "%_change_2007",
+    "international_passengers",
+    "domestic_passengers",
+    "transit_passengers",
+    "aircraft_movements",
+    "freight_metric_tonnes"
+   ],
+   "description": "A row is an airport; used to track passenger traffic and freight movements."
+  },
+  "aircraft.airport_aircraft": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "airport_id",
+    "aircraft_id"
+   ],
+   "description": "A row is an aircraft-airport link; used to track which aircraft visit which airports."
+  },
+  "customers_and_invoices.customers": {
+   "source": "spider",
+   "columns": [
+    "customer_id",
+    "customer_first_name",
+    "customer_middle_initial",
+    "customer_last_name",
+    "gender",
+    "email_address",
+    "login_name",
+    "login_password",
+    "phone_number",
+    "town_city",
+    "state_county_province",
+    "country"
+   ],
+   "description": "A row is a customer; used to store personal contact and login information."
+  },
+  "customers_and_invoices.orders": {
+   "source": "spider",
+   "columns": [
+    "order_id",
+    "customer_id",
+    "date_order_placed",
+    "order_details"
+   ],
+   "description": "A row is a customer order; used to track order dates and details."
+  },
+  "customers_and_invoices.invoices": {
+   "source": "spider",
+   "columns": [
+    "invoice_number",
+    "order_id",
+    "invoice_date"
+   ],
+   "description": "A single invoice linked to an order, used to track billing dates and invoice numbers."
+  },
+  "customers_and_invoices.accounts": {
+   "source": "spider",
+   "columns": [
+    "account_id",
+    "customer_id",
+    "date_account_opened",
+    "account_name",
+    "other_account_details"
+   ],
+   "description": "A customer account record used to manage account details and opening dates."
+  },
+  "customers_and_invoices.product_categories": {
+   "source": "spider",
+   "columns": [
+    "production_type_code",
+    "product_type_description",
+    "vat_rating"
+   ],
+   "description": "A product category definition used to store descriptions and VAT ratings."
+  },
+  "customers_and_invoices.products": {
+   "source": "spider",
+   "columns": [
+    "product_id",
+    "parent_product_id",
+    "production_type_code",
+    "unit_price",
+    "product_name",
+    "product_color",
+    "product_size"
+   ],
+   "description": "A specific product record used to track pricing, naming, and physical attributes."
+  },
+  "customers_and_invoices.financial_transactions": {
+   "source": "spider",
+   "columns": [
+    "transaction_id",
+    "account_id",
+    "invoice_number",
+    "transaction_type",
+    "transaction_date",
+    "transaction_amount",
+    "transaction_comment",
+    "other_transaction_details"
+   ],
+   "description": "A single financial transaction used to track payments, amounts, and account associations."
+  },
+  "customers_and_invoices.order_items": {
+   "source": "spider",
+   "columns": [
+    "order_item_id",
+    "order_id",
+    "product_id",
+    "product_quantity",
+    "other_order_item_details"
+   ],
+   "description": "An item within an order, used to track product quantities per order."
+  },
+  "customers_and_invoices.invoice_line_items": {
+   "source": "spider",
+   "columns": [
+    "order_item_id",
+    "invoice_number",
+    "product_id",
+    "product_title",
+    "product_quantity",
+    "product_price",
+    "derived_product_cost",
+    "derived_vat_payable",
+    "derived_total_cost"
+   ],
+   "description": "A line item on an invoice used to calculate costs, VAT, and totals."
+  },
+  "ship_mission.mission": {
+   "source": "spider",
+   "columns": [
+    "mission_id",
+    "ship_id",
+    "code",
+    "launched_year",
+    "location",
+    "speed_knots",
+    "fate"
+   ],
+   "description": "A specific ship mission used to track launch year, location, speed, and fate."
+  },
+  "ship_mission.ship": {
+   "source": "spider",
+   "columns": [
+    "ship_id",
+    "name",
+    "type",
+    "nationality",
+    "tonnage"
+   ],
+   "description": "A ship record used to store name, type, nationality, and tonnage."
+  },
+  "e_government.addresses": {
+   "source": "spider",
+   "columns": [
+    "address_id",
+    "line_1_number_building",
+    "town_city",
+    "zip_postcode",
+    "state_province_county",
+    "country"
+   ],
+   "description": "A physical address record used to store location and contact details."
+  },
+  "e_government.services": {
+   "source": "spider",
+   "columns": [
+    "service_id",
+    "service_type_code",
+    "service_name",
+    "service_descriptio"
+   ],
+   "description": "A government service record used to store service names and descriptions."
+  },
+  "e_government.forms": {
+   "source": "spider",
+   "columns": [
+    "form_id",
+    "form_type_code",
+    "service_id",
+    "form_number",
+    "form_name",
+    "form_description"
+   ],
+   "description": "A specific form associated with a service, used to track form details."
+  },
+  "e_government.individuals": {
+   "source": "spider",
+   "columns": [
+    "individual_id",
+    "individual_first_name",
+    "individual_middle_name",
+    "inidividual_phone",
+    "individual_email",
+    "individual_address",
+    "individual_last_name"
+   ],
+   "description": "A person's personal details used for identification and contact purposes."
+  },
+  "e_government.organizations": {
+   "source": "spider",
+   "columns": [
+    "organization_id",
+    "date_formed",
+    "organization_name",
+    "uk_vat_number"
+   ],
+   "description": "An organization record used to store formation dates, names, and VAT numbers."
+  },
+  "e_government.parties": {
+   "source": "spider",
+   "columns": [
+    "party_id",
+    "payment_method_code",
+    "party_phone",
+    "party_email"
+   ],
+   "description": "A party entity used to track payment methods and contact information."
+  },
+  "e_government.organization_contact_individuals": {
+   "source": "spider",
+   "columns": [
+    "individual_id",
+    "organization_id",
+    "date_contact_from",
+    "date_contact_to"
+   ],
+   "description": "A link between an individual and an organization used to track contact periods."
+  },
+  "e_government.party_addresses": {
+   "source": "spider",
+   "columns": [
+    "party_id",
+    "address_id",
+    "date_address_from",
+    "address_type_code",
+    "date_address_to"
+   ],
+   "description": "An association between a party and an address used to track residency history."
+  },
+  "e_government.party_forms": {
+   "source": "spider",
+   "columns": [
+    "party_id",
+    "form_id",
+    "date_completion_started",
+    "form_status_code",
+    "date_fully_completed"
+   ],
+   "description": "A record of a party completing a form, used to track status and dates."
+  },
+  "e_government.party_services": {
+   "source": "spider",
+   "columns": [
+    "booking_id",
+    "customer_id",
+    "service_id",
+    "service_datetime",
+    "booking_made_date"
+   ],
+   "description": "A service booking for a customer, used to track appointment dates and times."
+  },
+  "scientist_1.scientists": {
+   "source": "spider",
+   "columns": [
+    "ssn",
+    "name"
+   ],
+   "description": "A scientist's record used to map their SSN to their name."
+  },
+  "scientist_1.projects": {
+   "source": "spider",
+   "columns": [
+    "code",
+    "name",
+    "hours"
+   ],
+   "description": "A row is a project; used to track project names and total hours."
+  },
+  "scientist_1.assignedto": {
+   "source": "spider",
+   "columns": [
+    "scientist",
+    "project"
+   ],
+   "description": "A row is a scientist-project assignment; used to link scientists to their projects."
+  },
+  "driving_school.addresses": {
+   "source": "spider",
+   "columns": [
+    "address_id",
+    "line_1_number_building",
+    "city",
+    "zip_postcode",
+    "state_province_county",
+    "country"
+   ],
+   "description": "A row is a physical address; used to store location details for school entities."
+  },
+  "driving_school.staff": {
+   "source": "spider",
+   "columns": [
+    "staff_id",
+    "staff_address_id",
+    "nickname",
+    "first_name",
+    "middle_name",
+    "last_name",
+    "date_of_birth",
+    "date_joined_staff",
+    "date_left_staff"
+   ],
+   "description": "A row is a staff member; used to manage employee personal and employment details."
+  },
+  "driving_school.vehicles": {
+   "source": "spider",
+   "columns": [
+    "vehicle_id",
+    "vehicle_details"
+   ],
+   "description": "A row is a vehicle; used to maintain a registry of school vehicles."
+  },
+  "driving_school.customers": {
+   "source": "spider",
+   "columns": [
+    "customer_id",
+    "customer_address_id",
+    "customer_status_code",
+    "date_became_customer",
+    "date_of_birth",
+    "first_name",
+    "last_name",
+    "amount_outstanding",
+    "email_address",
+    "phone_number",
+    "cell_mobile_phone_number"
+   ],
+   "description": "A row is a customer; used to store client contact and account information."
+  },
+  "driving_school.customer_payments": {
+   "source": "spider",
+   "columns": [
+    "customer_id",
+    "datetime_payment",
+    "payment_method_code",
+    "amount_payment"
+   ],
+   "description": "A row is a payment transaction; used to track customer payment history."
+  },
+  "driving_school.lessons": {
+   "source": "spider",
+   "columns": [
+    "lesson_id",
+    "customer_id",
+    "lesson_status_code",
+    "staff_id",
+    "vehicle_id",
+    "lesson_date",
+    "lesson_time",
+    "price"
+   ],
+   "description": "A row is a driving lesson; used to schedule and price lessons for customers."
+  },
+  "book_2.publication": {
+   "source": "spider",
+   "columns": [
+    "publication_id",
+    "book_id",
+    "publisher",
+    "publication_date",
+    "price"
+   ],
+   "description": "A row is a book publication event; used to track publishers, dates, and prices."
+  },
+  "book_2.book": {
+   "source": "spider",
+   "columns": [
+    "book_id",
+    "title",
+    "issues",
+    "writer"
+   ],
+   "description": "A row is a book; used to store titles, writers, and issue counts."
+  },
+  "perpetrator.perpetrator": {
+   "source": "spider",
+   "columns": [
+    "perpetrator_id",
+    "people_id",
+    "date",
+    "year",
+    "location",
+    "country",
+    "killed",
+    "injured"
+   ],
+   "description": "A row is a crime event; used to track perpetrators, victims, and locations."
+  },
+  "perpetrator.people": {
+   "source": "spider",
+   "columns": [
+    "people_id",
+    "name",
+    "height",
+    "weight",
+    "home town"
+   ],
+   "description": "A row is a person; used to store physical characteristics and hometowns."
+  },
+  "culture_company.book_club": {
+   "source": "spider",
+   "columns": [
+    "book_club_id",
+    "year",
+    "author_or_editor",
+    "book_title",
+    "publisher",
+    "category",
+    "result"
+   ],
+   "description": "A row is a book club entry; used to track books, authors, and results."
+  },
+  "culture_company.movie": {
+   "source": "spider",
+   "columns": [
+    "movie_id",
+    "title",
+    "year",
+    "director",
+    "budget_million",
+    "gross_worldwide"
+   ],
+   "description": "A row is a movie; used to track directors, budgets, and worldwide gross."
+  },
+  "culture_company.culture_company": {
+   "source": "spider",
+   "columns": [
+    "company_name",
+    "type",
+    "incorporated_in",
+    "group_equity_shareholding",
+    "book_club_id",
+    "movie_id"
+   ],
+   "description": "A row is a company; used to link companies to book clubs and movies."
+  },
+  "customer_deliveries.products": {
+   "source": "spider",
+   "columns": [
+    "product_id",
+    "product_name",
+    "product_price",
+    "product_description"
+   ],
+   "description": "A row is a product; used to store product names, prices, and descriptions."
+  },
+  "customer_deliveries.addresses": {
+   "source": "spider",
+   "columns": [
+    "address_id",
+    "address_details",
+    "city",
+    "zip_postcode",
+    "state_province_county",
+    "country"
+   ],
+   "description": "A row is a delivery address; used to store geographic location details."
+  },
+  "customer_deliveries.customers": {
+   "source": "spider",
+   "columns": [
+    "customer_id",
+    "payment_method",
+    "customer_name",
+    "customer_phone",
+    "customer_email",
+    "date_became_customer"
+   ],
+   "description": "A row is a customer; used to store contact and payment method information."
+  },
+  "customer_deliveries.regular_orders": {
+   "source": "spider",
+   "columns": [
+    "regular_order_id",
+    "distributer_id"
+   ],
+   "description": "A row is a regular order; used to link orders to distributors."
+  },
+  "customer_deliveries.regular_order_products": {
+   "source": "spider",
+   "columns": [
+    "regular_order_id",
+    "product_id"
+   ],
+   "description": "A row is a product in a regular order; used to link products to orders."
+  },
+  "customer_deliveries.actual_orders": {
+   "source": "spider",
+   "columns": [
+    "actual_order_id",
+    "order_status_code",
+    "regular_order_id",
+    "actual_order_date"
+   ],
+   "description": "One row is a specific order instance used to track order status and dates."
+  },
+  "customer_deliveries.actual_order_products": {
+   "source": "spider",
+   "columns": [
+    "actual_order_id",
+    "product_id"
+   ],
+   "description": "One row links a product to an actual order to track ordered items."
+  },
+  "customer_deliveries.customer_addresses": {
+   "source": "spider",
+   "columns": [
+    "customer_id",
+    "address_id",
+    "date_from",
+    "address_type",
+    "date_to"
+   ],
+   "description": "One row is a customer's address record used to manage location history."
+  },
+  "customer_deliveries.delivery_routes": {
+   "source": "spider",
+   "columns": [
+    "route_id",
+    "route_name",
+    "other_route_details"
+   ],
+   "description": "One row is a delivery route used to define route names and details."
+  },
+  "customer_deliveries.delivery_route_locations": {
+   "source": "spider",
+   "columns": [
+    "location_code",
+    "route_id",
+    "location_address_id",
+    "location_name"
+   ],
+   "description": "One row is a specific location within a route used for delivery sequencing."
+  },
+  "customer_deliveries.trucks": {
+   "source": "spider",
+   "columns": [
+    "truck_id",
+    "truck_licence_number",
+    "truck_details"
+   ],
+   "description": "One row is a delivery truck used to track vehicle licenses and details."
+  },
+  "customer_deliveries.employees": {
+   "source": "spider",
+   "columns": [
+    "employee_id",
+    "employee_address_id",
+    "employee_name",
+    "employee_phone"
+   ],
+   "description": "One row is an employee used to store contact and address information."
+  },
+  "customer_deliveries.order_deliveries": {
+   "source": "spider",
+   "columns": [
+    "location_code",
+    "actual_order_id",
+    "delivery_status_code",
+    "driver_employee_id",
+    "truck_id",
+    "delivery_date"
+   ],
+   "description": "One row is a delivery event linking orders, drivers, trucks, and locations."
+  },
+  "scholar.venue": {
+   "source": "spider",
+   "columns": [
+    "venueid",
+    "venuename"
+   ],
+   "description": "One row is a publication venue used to categorize where papers are presented."
+  },
+  "scholar.author": {
+   "source": "spider",
+   "columns": [
+    "authorid",
+    "authorname"
+   ],
+   "description": "One row is an author used to identify individuals who write papers."
+  },
+  "scholar.dataset": {
+   "source": "spider",
+   "columns": [
+    "datasetid",
+    "datasetname"
+   ],
+   "description": "One row is a dataset used to track data sources used in papers."
+  },
+  "scholar.journal": {
+   "source": "spider",
+   "columns": [
+    "journalid",
+    "journalname"
+   ],
+   "description": "One row is a journal used to identify academic publication titles."
+  },
+  "scholar.keyphrase": {
+   "source": "spider",
+   "columns": [
+    "keyphraseid",
+    "keyphrasename"
+   ],
+   "description": "One row is a keyphrase used for indexing and categorizing paper topics."
+  },
+  "scholar.paper": {
+   "source": "spider",
+   "columns": [
+    "paperid",
+    "title",
+    "venueid",
+    "year",
+    "numciting",
+    "numcitedby",
+    "journalid"
+   ],
+   "description": "One row is an academic paper used to track titles, venues, and citations."
+  },
+  "scholar.cite": {
+   "source": "spider",
+   "columns": [
+    "citingpaperid",
+    "citedpaperid"
+   ],
+   "description": "One row is a citation link between a citing paper and a cited paper."
+  },
+  "scholar.paperdataset": {
+   "source": "spider",
+   "columns": [
+    "paperid",
+    "datasetid"
+   ],
+   "description": "One row links a paper to a dataset used in its research."
+  },
+  "scholar.paperkeyphrase": {
+   "source": "spider",
+   "columns": [
+    "paperid",
+    "keyphraseid"
+   ],
+   "description": "One row links a paper to a descriptive keyphrase."
+  },
+  "scholar.writes": {
+   "source": "spider",
+   "columns": [
+    "paperid",
+    "authorid"
+   ],
+   "description": "One row links an author to a paper they wrote."
+  },
+  "formula_1.circuits": {
+   "source": "spider",
+   "columns": [
+    "circuitid",
+    "circuitref",
+    "name",
+    "location",
+    "country",
+    "lat",
+    "lng",
+    "alt",
+    "url"
+   ],
+   "description": "One row is a racing circuit used to store track locations and details."
+  },
+  "formula_1.races": {
+   "source": "spider",
+   "columns": [
+    "raceid",
+    "year",
+    "round",
+    "circuitid",
+    "name",
+    "date",
+    "time",
+    "url"
+   ],
+   "description": "One row is a specific race event used to track dates and circuits."
+  },
+  "formula_1.drivers": {
+   "source": "spider",
+   "columns": [
+    "driverid",
+    "driverref",
+    "number",
+    "code",
+    "forename",
+    "surname",
+    "dob",
+    "nationality",
+    "url"
+   ],
+   "description": "A row is a driver; used to store driver personal details and identification."
+  },
+  "formula_1.status": {
+   "source": "spider",
+   "columns": [
+    "statusid",
+    "status"
+   ],
+   "description": "A row is a race finish status; used to categorize race result outcomes."
+  },
+  "formula_1.seasons": {
+   "source": "spider",
+   "columns": [
+    "year",
+    "url"
+   ],
+   "description": "A row is a racing season; used to track years of competition."
+  },
+  "formula_1.constructors": {
+   "source": "spider",
+   "columns": [
+    "constructorid",
+    "constructorref",
+    "name",
+    "nationality",
+    "url"
+   ],
+   "description": "A row is a constructor team; used to store team names and nationalities."
+  },
+  "formula_1.constructorstandings": {
+   "source": "spider",
+   "columns": [
+    "constructorstandingsid",
+    "raceid",
+    "constructorid",
+    "points",
+    "position",
+    "positiontext",
+    "wins"
+   ],
+   "description": "A row is a team's standing after a race; used to track constructor rankings."
+  },
+  "formula_1.results": {
+   "source": "spider",
+   "columns": [
+    "resultid",
+    "raceid",
+    "driverid",
+    "constructorid",
+    "number",
+    "grid",
+    "position",
+    "positiontext",
+    "positionorder",
+    "points",
+    "laps",
+    "time",
+    "milliseconds",
+    "fastestlap",
+    "rank",
+    "fastestlaptime",
+    "fastestlapspeed",
+    "statusid"
+   ],
+   "description": "A row is a driver's result in a race; used to record race performance."
+  },
+  "formula_1.driverstandings": {
+   "source": "spider",
+   "columns": [
+    "driverstandingsid",
+    "raceid",
+    "driverid",
+    "points",
+    "position",
+    "positiontext",
+    "wins"
+   ],
+   "description": "A row is a driver's standing after a race; used to track driver rankings."
+  },
+  "formula_1.constructorresults": {
+   "source": "spider",
+   "columns": [
+    "constructorresultsid",
+    "raceid",
+    "constructorid",
+    "points",
+    "status"
+   ],
+   "description": "A row is a constructor's result in a race; used to record team performance."
+  },
+  "formula_1.qualifying": {
+   "source": "spider",
+   "columns": [
+    "qualifyid",
+    "raceid",
+    "driverid",
+    "constructorid",
+    "number",
+    "position",
+    "q1",
+    "q2",
+    "q3"
+   ],
+   "description": "A row is a driver's qualifying performance; used to record qualifying times and positions."
+  },
+  "formula_1.pitstops": {
+   "source": "spider",
+   "columns": [
+    "raceid",
+    "driverid",
+    "stop",
+    "lap",
+    "time",
+    "duration",
+    "milliseconds"
+   ],
+   "description": "A row is a single pit stop; used to track stop timing and duration."
+  },
+  "formula_1.laptimes": {
+   "source": "spider",
+   "columns": [
+    "raceid",
+    "driverid",
+    "lap",
+    "position",
+    "time",
+    "milliseconds"
+   ],
+   "description": "A row is a single lap time; used to track driver speed per lap."
+  },
+  "voter_2.student": {
+   "source": "spider",
+   "columns": [
+    "stuid",
+    "lname",
+    "fname",
+    "age",
+    "sex",
+    "major",
+    "advisor",
+    "city_code"
+   ],
+   "description": "A row is a student; used to store student personal and academic information."
+  },
+  "voter_2.voting_record": {
+   "source": "spider",
+   "columns": [
+    "stuid",
+    "registration_date",
+    "election_cycle",
+    "president_vote",
+    "vice_president_vote",
+    "secretary_vote",
+    "treasurer_vote",
+    "class_president_vote",
+    "class_senator_vote"
+   ],
+   "description": "A row is a student's ballot; used to record votes in an election cycle."
+  },
+  "flight_company.airport": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "city",
+    "country",
+    "iata",
+    "icao",
+    "name"
+   ],
+   "description": "A row is an airport; used to store airport locations and identification codes."
+  },
+  "flight_company.operate_company": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "name",
+    "type",
+    "principal_activities",
+    "incorporated_in",
+    "group_equity_shareholding"
+   ],
+   "description": "A row is an airline company; used to store corporate and operational details."
+  },
+  "flight_company.flight": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "vehicle_flight_number",
+    "date",
+    "pilot",
+    "velocity",
+    "altitude",
+    "airport_id",
+    "company_id"
+   ],
+   "description": "A row is a specific flight; used to track flight details, pilots, and companies."
+  },
+  "body_builder.body_builder": {
+   "source": "spider",
+   "columns": [
+    "body_builder_id",
+    "people_id",
+    "snatch",
+    "clean_jerk",
+    "total"
+   ],
+   "description": "A row is a body builder's competition stats; used to record lift totals."
+  },
+  "body_builder.people": {
+   "source": "spider",
+   "columns": [
+    "people_id",
+    "name",
+    "height",
+    "weight",
+    "birth_date",
+    "birth_place"
+   ],
+   "description": "A row is a person; used to store physical attributes and birth information."
+  },
+  "course_teach.course": {
+   "source": "spider",
+   "columns": [
+    "course_id",
+    "staring_date",
+    "course"
+   ],
+   "description": "A row is a course; used to store course names and start dates."
+  },
+  "course_teach.teacher": {
+   "source": "spider",
+   "columns": [
+    "teacher_id",
+    "name",
+    "age",
+    "hometown"
+   ],
+   "description": "A row is a teacher; used to store teacher personal details and hometown."
+  },
+  "course_teach.course_arrange": {
+   "source": "spider",
+   "columns": [
+    "course_id",
+    "teacher_id",
+    "grade"
+   ],
+   "description": "A row links a teacher to a course for a specific grade to manage teaching assignments."
+  },
+  "game_1.student": {
+   "source": "spider",
+   "columns": [
+    "stuid",
+    "lname",
+    "fname",
+    "age",
+    "sex",
+    "major",
+    "advisor",
+    "city_code"
+   ],
+   "description": "A row represents a student's personal details and academic info for student tracking."
+  },
+  "game_1.video_games": {
+   "source": "spider",
+   "columns": [
+    "gameid",
+    "gname",
+    "gtype"
+   ],
+   "description": "A row represents a specific video game and its type for a game catalog."
+  },
+  "game_1.plays_games": {
+   "source": "spider",
+   "columns": [
+    "stuid",
+    "gameid",
+    "hours_played"
+   ],
+   "description": "A row records how many hours a specific student played a specific video game."
+  },
+  "game_1.sportsinfo": {
+   "source": "spider",
+   "columns": [
+    "stuid",
+    "sportname",
+    "hoursperweek",
+    "gamesplayed",
+    "onscholarship"
+   ],
+   "description": "A row tracks a student's participation and statistics for a specific sport."
+  },
+  "department_management.department": {
+   "source": "spider",
+   "columns": [
+    "department_id",
+    "name",
+    "creation",
+    "ranking",
+    "budget_in_billions",
+    "num_employees"
+   ],
+   "description": "A row represents a department's basic info, ranking, and budget for organizational management."
+  },
+  "department_management.head": {
+   "source": "spider",
+   "columns": [
+    "head_id",
+    "name",
+    "born_state",
+    "age"
+   ],
+   "description": "A row represents a department head's personal details for leadership tracking."
+  },
+  "department_management.management": {
+   "source": "spider",
+   "columns": [
+    "department_id",
+    "head_id",
+    "temporary_acting"
+   ],
+   "description": "A row links a department head to a department, indicating if they are acting."
+  },
+  "restaurant_1.student": {
+   "source": "spider",
+   "columns": [
+    "stuid",
+    "lname",
+    "fname",
+    "age",
+    "sex",
+    "major",
+    "advisor",
+    "city_code"
+   ],
+   "description": "A row represents a student's personal details for tracking restaurant visits."
+  },
+  "restaurant_1.restaurant": {
+   "source": "spider",
+   "columns": [
+    "resid",
+    "resname",
+    "address",
+    "rating"
+   ],
+   "description": "A row represents a restaurant's location and rating for a dining directory."
+  },
+  "restaurant_1.type_of_restaurant": {
+   "source": "spider",
+   "columns": [
+    "resid",
+    "restypeid"
+   ],
+   "description": "A row maps a restaurant to a specific category of cuisine."
+  },
+  "restaurant_1.restaurant_type": {
+   "source": "spider",
+   "columns": [
+    "restypeid",
+    "restypename",
+    "restypedescription"
+   ],
+   "description": "A row defines a restaurant category and its description."
+  },
+  "restaurant_1.visits_restaurant": {
+   "source": "spider",
+   "columns": [
+    "stuid",
+    "resid",
+    "time",
+    "spent"
+   ],
+   "description": "A row records a student's visit to a restaurant, including time and spending."
+  },
+  "school_finance.school": {
+   "source": "spider",
+   "columns": [
+    "school_id",
+    "school_name",
+    "location",
+    "mascot",
+    "enrollment",
+    "ihsaa_class",
+    "ihsaa_football_class",
+    "county"
+   ],
+   "description": "A row represents a school's general information and classification for administrative records."
+  },
+  "school_finance.budget": {
+   "source": "spider",
+   "columns": [
+    "school_id",
+    "year",
+    "budgeted",
+    "total_budget_percent_budgeted",
+    "invested",
+    "total_budget_percent_invested",
+    "budget_invested_percent"
+   ],
+   "description": "A row tracks a school's financial budget and investment data for a specific year."
+  },
+  "school_finance.endowment": {
+   "source": "spider",
+   "columns": [
+    "endowment_id",
+    "school_id",
+    "donator_name",
+    "amount"
+   ],
+   "description": "A row represents a specific donation made to a school's endowment fund."
+  },
+  "imdb.actor": {
+   "source": "spider",
+   "columns": [
+    "aid",
+    "gender",
+    "name",
+    "nationality",
+    "birth_city",
+    "birth_year"
+   ],
+   "description": "A row represents an actor's personal details and nationality for a film database."
+  },
+  "imdb.copyright": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "msid",
+    "cid"
+   ],
+   "description": "A row links a movie to its copyright holder."
+  },
+  "imdb.cast": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "msid",
+    "aid",
+    "role"
+   ],
+   "description": "A row represents an actor's specific role in a movie."
+  },
+  "imdb.genre": {
+   "source": "spider",
+   "columns": [
+    "gid",
+    "genre"
+   ],
+   "description": "A row defines a movie genre category."
+  },
+  "imdb.classification": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "msid",
+    "gid"
+   ],
+   "description": "A row links a movie to a genre; used to categorize movies."
+  },
+  "imdb.company": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "name",
+    "country_code"
+   ],
+   "description": "A row is a production company; used to store company details."
+  },
+  "imdb.director": {
+   "source": "spider",
+   "columns": [
+    "did",
+    "gender",
+    "name",
+    "nationality",
+    "birth_city",
+    "birth_year"
+   ],
+   "description": "A row is a director; used to store director biographical information."
+  },
+  "imdb.producer": {
+   "source": "spider",
+   "columns": [
+    "pid",
+    "gender",
+    "name",
+    "nationality",
+    "birth_city",
+    "birth_year"
+   ],
+   "description": "A row is a producer; used to store producer biographical information."
+  },
+  "imdb.directed_by": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "msid",
+    "did"
+   ],
+   "description": "A row links a movie to its director; used to track direction credits."
+  },
+  "imdb.keyword": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "keyword"
+   ],
+   "description": "A row is a descriptive keyword; used for movie tagging and search."
+  },
+  "imdb.made_by": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "msid",
+    "pid"
+   ],
+   "description": "A row links a movie to its producer; used to track production credits."
+  },
+  "imdb.movie": {
+   "source": "spider",
+   "columns": [
+    "mid",
+    "title",
+    "release_year",
+    "title_aka",
+    "budget"
+   ],
+   "description": "A row is a movie; used to store general film information."
+  },
+  "imdb.tags": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "msid",
+    "kid"
+   ],
+   "description": "A row links a movie to a keyword; used for movie categorization."
+  },
+  "imdb.tv_series": {
+   "source": "spider",
+   "columns": [
+    "sid",
+    "title",
+    "release_year",
+    "num_of_seasons",
+    "num_of_episodes",
+    "title_aka",
+    "budget"
+   ],
+   "description": "A row is a TV series; used to store series information."
+  },
+  "imdb.writer": {
+   "source": "spider",
+   "columns": [
+    "wid",
+    "gender",
+    "name",
+    "nationality",
+    "num_of_episodes",
+    "birth_city",
+    "birth_year"
+   ],
+   "description": "A row is a writer; used to store writer biographical information."
+  },
+  "imdb.written_by": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "msid",
+    "wid"
+   ],
+   "description": "A row links a movie to its writer; used to track writing credits."
+  },
+  "manufactory_1.manufacturers": {
+   "source": "spider",
+   "columns": [
+    "code",
+    "name",
+    "headquarter",
+    "founder",
+    "revenue"
+   ],
+   "description": "A row is a manufacturer; used to store company and financial details."
+  },
+  "manufactory_1.products": {
+   "source": "spider",
+   "columns": [
+    "code",
+    "name",
+    "price",
+    "manufacturer"
+   ],
+   "description": "A row is a product; used to store product pricing and manufacturer links."
+  },
+  "store_1.artists": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "name"
+   ],
+   "description": "A row is a musical artist; used to store artist names."
+  },
+  "store_1.sqlite_sequence": {
+   "source": "spider",
+   "columns": [
+    "name",
+    "seq"
+   ],
+   "description": "A row tracks autoincrement sequences; used for internal database sequence management."
+  },
+  "store_1.albums": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "title",
+    "artist_id"
+   ],
+   "description": "A row is an album; used to link albums to artists."
+  },
+  "store_1.employees": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "last_name",
+    "first_name",
+    "title",
+    "reports_to",
+    "birth_date",
+    "hire_date",
+    "address",
+    "city",
+    "state",
+    "country",
+    "postal_code",
+    "phone",
+    "fax",
+    "email"
+   ],
+   "description": "A row is an employee; used to store staff contact and employment details."
+  },
+  "store_1.customers": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "first_name",
+    "last_name",
+    "company",
+    "address",
+    "city",
+    "state",
+    "country",
+    "postal_code",
+    "phone",
+    "fax",
+    "email",
+    "support_rep_id"
+   ],
+   "description": "A row is a customer; used to store client contact and support information."
+  },
+  "store_1.genres": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "name"
+   ],
+   "description": "A row is a music genre; used to categorize musical works."
+  },
+  "store_1.invoices": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "customer_id",
+    "invoice_date",
+    "billing_address",
+    "billing_city",
+    "billing_state",
+    "billing_country",
+    "billing_postal_code",
+    "total"
+   ],
+   "description": "A single customer invoice; used to track billing details and total amounts for purchases."
+  },
+  "store_1.media_types": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "name"
+   ],
+   "description": "A type of digital media; used to categorize tracks by their format."
+  },
+  "store_1.tracks": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "name",
+    "album_id",
+    "media_type_id",
+    "genre_id",
+    "composer",
+    "milliseconds",
+    "bytes",
+    "unit_price"
+   ],
+   "description": "An individual audio track; used to store song details, pricing, and associations."
+  },
+  "store_1.invoice_lines": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "invoice_id",
+    "track_id",
+    "unit_price",
+    "quantity"
+   ],
+   "description": "A specific item on an invoice; used to link tracks to their respective invoices."
+  },
+  "store_1.playlists": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "name"
+   ],
+   "description": "A named music playlist; used to organize collections of tracks."
+  },
+  "store_1.playlist_tracks": {
+   "source": "spider",
+   "columns": [
+    "playlist_id",
+    "track_id"
+   ],
+   "description": "A link between a playlist and a track; used to manage playlist memberships."
+  },
+  "wrestler.wrestler": {
+   "source": "spider",
+   "columns": [
+    "wrestler_id",
+    "name",
+    "reign",
+    "days_held",
+    "location",
+    "event"
+   ],
+   "description": "A wrestler's championship reign; used to record title history and event locations."
+  },
+  "wrestler.elimination": {
+   "source": "spider",
+   "columns": [
+    "elimination_id",
+    "wrestler_id",
+    "team",
+    "eliminated_by",
+    "elimination_move",
+    "time"
+   ],
+   "description": "A wrestler's elimination from a match; used to track how and when they were removed."
+  },
+  "entertainment_awards.festival_detail": {
+   "source": "spider",
+   "columns": [
+    "festival_id",
+    "festival_name",
+    "chair_name",
+    "location",
+    "year",
+    "num_of_audience"
+   ],
+   "description": "A specific award festival instance; used to store event location, year, and attendance."
+  },
+  "entertainment_awards.artwork": {
+   "source": "spider",
+   "columns": [
+    "artwork_id",
+    "type",
+    "name"
+   ],
+   "description": "A piece of creative work; used to catalog artworks eligible for awards."
+  },
+  "entertainment_awards.nomination": {
+   "source": "spider",
+   "columns": [
+    "artwork_id",
+    "festival_id",
+    "result"
+   ],
+   "description": "A nomination of an artwork for a festival; used to track award results."
+  },
+  "cre_doc_control_systems.ref_document_types": {
+   "source": "spider",
+   "columns": [
+    "document_type_code",
+    "document_type_description"
+   ],
+   "description": "A document type definition; used as a reference for classifying documents."
+  },
+  "cre_doc_control_systems.roles": {
+   "source": "spider",
+   "columns": [
+    "role_code",
+    "role_description"
+   ],
+   "description": "An employee role definition; used to categorize job functions within the system."
+  },
+  "cre_doc_control_systems.addresses": {
+   "source": "spider",
+   "columns": [
+    "address_id",
+    "address_details"
+   ],
+   "description": "A physical address record; used to store location details."
+  },
+  "cre_doc_control_systems.ref_document_status": {
+   "source": "spider",
+   "columns": [
+    "document_status_code",
+    "document_status_description"
+   ],
+   "description": "A document status definition; used to track the current state of a document."
+  },
+  "cre_doc_control_systems.ref_shipping_agents": {
+   "source": "spider",
+   "columns": [
+    "shipping_agent_code",
+    "shipping_agent_name",
+    "shipping_agent_description"
+   ],
+   "description": "A shipping agent entity; used to manage contact and description details for agents."
+  },
+  "cre_doc_control_systems.documents": {
+   "source": "spider",
+   "columns": [
+    "document_id",
+    "document_status_code",
+    "document_type_code",
+    "shipping_agent_code",
+    "receipt_date",
+    "receipt_number",
+    "other_details"
+   ],
+   "description": "A controlled document; used to track receipt dates, status, and shipping agents."
+  },
+  "cre_doc_control_systems.employees": {
+   "source": "spider",
+   "columns": [
+    "employee_id",
+    "role_code",
+    "employee_name",
+    "other_details"
+   ],
+   "description": "An employee record; used to map staff members to their specific roles."
+  },
+  "cre_doc_control_systems.document_drafts": {
+   "source": "spider",
+   "columns": [
+    "document_id",
+    "draft_number",
+    "draft_details"
+   ],
+   "description": "A specific version of a document; used to track draft numbers and details."
+  },
+  "cre_doc_control_systems.draft_copies": {
+   "source": "spider",
+   "columns": [
+    "document_id",
+    "draft_number",
+    "copy_number"
+   ],
+   "description": "A copy of a document draft; used to track the distribution of specific versions."
+  },
+  "cre_doc_control_systems.circulation_history": {
+   "source": "spider",
+   "columns": [
+    "document_id",
+    "draft_number",
+    "copy_number",
+    "employee_id"
+   ],
+   "description": "A record of a specific document copy distributed to an employee."
+  },
+  "cre_doc_control_systems.documents_mailed": {
+   "source": "spider",
+   "columns": [
+    "document_id",
+    "mailed_to_address_id",
+    "mailing_date"
+   ],
+   "description": "A record of a document mailed to a specific address on a certain date."
+  },
+  "debate.people": {
+   "source": "spider",
+   "columns": [
+    "people_id",
+    "district",
+    "name",
+    "party",
+    "age"
+   ],
+   "description": "A person participating in debates, including their party and district."
+  },
+  "debate.debate": {
+   "source": "spider",
+   "columns": [
+    "debate_id",
+    "date",
+    "venue",
+    "num_of_audience"
+   ],
+   "description": "A specific debate event, including its date, venue, and audience size."
+  },
+  "debate.debate_people": {
+   "source": "spider",
+   "columns": [
+    "debate_id",
+    "affirmative",
+    "negative",
+    "if_affirmative_win"
+   ],
+   "description": "The participants and outcome of a specific debate."
+  },
+  "products_gen_characteristics.ref_characteristic_types": {
+   "source": "spider",
+   "columns": [
+    "characteristic_type_code",
+    "characteristic_type_description"
+   ],
+   "description": "A reference type for product characteristics and its description."
+  },
+  "products_gen_characteristics.ref_colors": {
+   "source": "spider",
+   "columns": [
+    "color_code",
+    "color_description"
+   ],
+   "description": "A reference color code and its corresponding description."
+  },
+  "products_gen_characteristics.ref_product_categories": {
+   "source": "spider",
+   "columns": [
+    "product_category_code",
+    "product_category_description",
+    "unit_of_measure"
+   ],
+   "description": "A product category reference including its description and unit of measure."
+  },
+  "products_gen_characteristics.characteristics": {
+   "source": "spider",
+   "columns": [
+    "characteristic_id",
+    "characteristic_type_code",
+    "characteristic_data_type",
+    "characteristic_name",
+    "other_characteristic_details"
+   ],
+   "description": "A definition of a product characteristic, its type, and name."
+  },
+  "products_gen_characteristics.products": {
+   "source": "spider",
+   "columns": [
+    "product_id",
+    "color_code",
+    "product_category_code",
+    "product_name",
+    "typical_buying_price",
+    "typical_selling_price",
+    "product_description",
+    "other_product_details"
+   ],
+   "description": "A product's basic details, including name, category, color, and pricing."
+  },
+  "products_gen_characteristics.product_characteristics": {
+   "source": "spider",
+   "columns": [
+    "product_id",
+    "characteristic_id",
+    "product_characteristic_value"
+   ],
+   "description": "The specific value of a characteristic for a particular product."
+  },
+  "product_catalog.attribute_definitions": {
+   "source": "spider",
+   "columns": [
+    "attribute_id",
+    "attribute_name",
+    "attribute_data_type"
+   ],
+   "description": "A definition of a catalog attribute, its name, and data type."
+  },
+  "product_catalog.catalogs": {
+   "source": "spider",
+   "columns": [
+    "catalog_id",
+    "catalog_name",
+    "catalog_publisher",
+    "date_of_publication",
+    "date_of_latest_revision"
+   ],
+   "description": "A product catalog's metadata, including publisher and publication dates."
+  },
+  "product_catalog.catalog_structure": {
+   "source": "spider",
+   "columns": [
+    "catalog_level_number",
+    "catalog_id",
+    "catalog_level_name"
+   ],
+   "description": "The hierarchical level definition within a specific product catalog."
+  },
+  "product_catalog.catalog_contents": {
+   "source": "spider",
+   "columns": [
+    "catalog_entry_id",
+    "catalog_level_number",
+    "parent_entry_id",
+    "previous_entry_id",
+    "next_entry_id",
+    "catalog_entry_name",
+    "product_stock_number",
+    "price_in_dollars",
+    "price_in_euros",
+    "price_in_pounds",
+    "capacity",
+    "length",
+    "height",
+    "width"
+   ],
+   "description": "An entry in a catalog containing product details and pricing."
+  },
+  "product_catalog.catalog_contents_additional_attributes": {
+   "source": "spider",
+   "columns": [
+    "catalog_entry_id",
+    "catalog_level_number",
+    "attribute_id",
+    "attribute_value"
+   ],
+   "description": "An additional attribute value assigned to a specific catalog entry."
+  },
+  "tracking_software_problems.problem_category_codes": {
+   "source": "spider",
+   "columns": [
+    "problem_category_code",
+    "problem_category_description"
+   ],
+   "description": "A category code and description for classifying software problems."
+  },
+  "tracking_software_problems.problem_log": {
+   "source": "spider",
+   "columns": [
+    "problem_log_id",
+    "assigned_to_staff_id",
+    "problem_id",
+    "problem_category_code",
+    "problem_status_code",
+    "log_entry_date",
+    "log_entry_description",
+    "log_entry_fix",
+    "other_log_details"
+   ],
+   "description": "A log entry tracking the status and fix of a software problem."
+  },
+  "tracking_software_problems.problem_status_codes": {
+   "source": "spider",
+   "columns": [
+    "problem_status_code",
+    "problem_status_description"
+   ],
+   "description": "A status code and description for tracking software problem progress."
+  },
+  "tracking_software_problems.product": {
+   "source": "spider",
+   "columns": [
+    "product_id",
+    "product_name",
+    "product_details"
+   ],
+   "description": "A software product that may have associated problems."
+  },
+  "tracking_software_problems.staff": {
+   "source": "spider",
+   "columns": [
+    "staff_id",
+    "staff_first_name",
+    "staff_last_name",
+    "other_staff_details"
+   ],
+   "description": "A staff member; used to store personnel details for problem reporting and authorization."
+  },
+  "tracking_software_problems.problems": {
+   "source": "spider",
+   "columns": [
+    "problem_id",
+    "product_id",
+    "closure_authorised_by_staff_id",
+    "reported_by_staff_id",
+    "date_problem_reported",
+    "date_problem_closed",
+    "problem_description",
+    "other_problem_details"
+   ],
+   "description": "A software problem report; used to track problem descriptions, reporting staff, and closure status."
+  },
+  "flight_1.flight": {
+   "source": "spider",
+   "columns": [
+    "flno",
+    "origin",
+    "destination",
+    "distance",
+    "departure_date",
+    "arrival_date",
+    "price",
+    "aid"
+   ],
+   "description": "A specific flight instance; used to track routes, dates, pricing, and assigned aircraft."
+  },
+  "flight_1.aircraft": {
+   "source": "spider",
+   "columns": [
+    "aid",
+    "name",
+    "distance"
+   ],
+   "description": "An aircraft; used to store aircraft names and their maximum flight distance capabilities."
+  },
+  "flight_1.employee": {
+   "source": "spider",
+   "columns": [
+    "eid",
+    "name",
+    "salary"
+   ],
+   "description": "An employee; used to store staff names and their respective salaries."
+  },
+  "flight_1.certificate": {
+   "source": "spider",
+   "columns": [
+    "eid",
+    "aid"
+   ],
+   "description": "A certification link; used to track which employees are certified to operate specific aircraft."
+  },
+  "flight_2.airlines": {
+   "source": "spider",
+   "columns": [
+    "uid",
+    "airline",
+    "abbreviation",
+    "country"
+   ],
+   "description": "An airline company; used to store airline names, abbreviations, and home countries."
+  },
+  "flight_2.airports": {
+   "source": "spider",
+   "columns": [
+    "city",
+    "airportcode",
+    "airportname",
+    "country",
+    "countryabbrev"
+   ],
+   "description": "An airport; used to store airport codes, names, cities, and countries."
+  },
+  "flight_2.flights": {
+   "source": "spider",
+   "columns": [
+    "airline",
+    "flightno",
+    "sourceairport",
+    "destairport"
+   ],
+   "description": "A flight route; used to map flight numbers to their operating airline and airports."
+  },
+  "club_1.student": {
+   "source": "spider",
+   "columns": [
+    "stuid",
+    "lname",
+    "fname",
+    "age",
+    "sex",
+    "major",
+    "advisor",
+    "city_code"
+   ],
+   "description": "A student; used to store personal details, majors, and academic advisors."
+  },
+  "club_1.club": {
+   "source": "spider",
+   "columns": [
+    "clubid",
+    "clubname",
+    "clubdesc",
+    "clublocation"
+   ],
+   "description": "A student club; used to store club names, descriptions, and locations."
+  },
+  "club_1.member_of_club": {
+   "source": "spider",
+   "columns": [
+    "stuid",
+    "clubid",
+    "position"
+   ],
+   "description": "A student's club membership; used to track which students belong to which clubs and their positions."
+  },
+  "local_govt_and_lot.customers": {
+   "source": "spider",
+   "columns": [
+    "customer_id",
+    "customer_details"
+   ],
+   "description": "A customer; used to store unique customer identifiers and their associated details."
+  },
+  "local_govt_and_lot.properties": {
+   "source": "spider",
+   "columns": [
+    "property_id",
+    "property_type_code",
+    "property_address",
+    "other_details"
+   ],
+   "description": "A property; used to store addresses, type codes, and other property-specific details."
+  },
+  "local_govt_and_lot.residents": {
+   "source": "spider",
+   "columns": [
+    "resident_id",
+    "property_id",
+    "date_moved_in",
+    "date_moved_out",
+    "other_details"
+   ],
+   "description": "A resident's occupancy; used to track which residents lived in which properties and when."
+  },
+  "local_govt_and_lot.organizations": {
+   "source": "spider",
+   "columns": [
+    "organization_id",
+    "parent_organization_id",
+    "organization_details"
+   ],
+   "description": "An organization; used to store organizational details and hierarchical parent-child relationships."
+  },
+  "local_govt_and_lot.services": {
+   "source": "spider",
+   "columns": [
+    "service_id",
+    "organization_id",
+    "service_type_code",
+    "service_details"
+   ],
+   "description": "A government service; used to track services provided by specific organizations and their types."
+  },
+  "local_govt_and_lot.residents_services": {
+   "source": "spider",
+   "columns": [
+    "resident_id",
+    "service_id",
+    "date_moved_in",
+    "property_id",
+    "date_requested",
+    "date_provided",
+    "other_details"
+   ],
+   "description": "A service request; used to track services provided to residents at specific properties."
+  },
+  "local_govt_and_lot.things": {
+   "source": "spider",
+   "columns": [
+    "thing_id",
+    "organization_id",
+    "type_of_thing_code",
+    "service_type_code",
+    "service_details"
+   ],
+   "description": "A physical or abstract asset; used to track items managed by organizations for specific services."
+  },
+  "local_govt_and_lot.customer_events": {
+   "source": "spider",
+   "columns": [
+    "customer_event_id",
+    "customer_id",
+    "date_moved_in",
+    "property_id",
+    "resident_id",
+    "thing_id"
+   ],
+   "description": "A customer-related event; used to link customers to properties, residents, and specific assets."
+  },
+  "local_govt_and_lot.customer_event_notes": {
+   "source": "spider",
+   "columns": [
+    "customer_event_note_id",
+    "customer_event_id",
+    "service_type_code",
+    "resident_id",
+    "property_id",
+    "date_moved_in"
+   ],
+   "description": "A note for a customer event; used to track resident and property event details."
+  },
+  "local_govt_and_lot.timed_status_of_things": {
+   "source": "spider",
+   "columns": [
+    "thing_id",
+    "date_and_date",
+    "status_of_thing_code"
+   ],
+   "description": "The status of a thing at a specific time; used to track status history."
+  },
+  "local_govt_and_lot.timed_locations_of_things": {
+   "source": "spider",
+   "columns": [
+    "thing_id",
+    "date_and_time",
+    "location_code"
+   ],
+   "description": "The location of a thing at a specific time; used to track movement history."
+  },
+  "roller_coaster.roller_coaster": {
+   "source": "spider",
+   "columns": [
+    "roller_coaster_id",
+    "name",
+    "park",
+    "country_id",
+    "length",
+    "height",
+    "speed",
+    "opened",
+    "status"
+   ],
+   "description": "A single roller coaster; used to store technical specifications and status of rides."
+  },
+  "roller_coaster.country": {
+   "source": "spider",
+   "columns": [
+    "country_id",
+    "name",
+    "population",
+    "area",
+    "languages"
+   ],
+   "description": "A country; used to store demographic and geographic information for coaster locations."
+  },
+  "company_1.works_on": {
+   "source": "spider",
+   "columns": [
+    "essn",
+    "pno",
+    "hours"
+   ],
+   "description": "An employee's assignment to a project; used to track hours worked per project."
+  },
+  "company_1.employee": {
+   "source": "spider",
+   "columns": [
+    "fname",
+    "minit",
+    "lname",
+    "ssn",
+    "bdate",
+    "address",
+    "sex",
+    "salary",
+    "super_ssn",
+    "dno"
+   ],
+   "description": "An employee; used to store personal details, salary, and organizational hierarchy."
+  },
+  "company_1.department": {
+   "source": "spider",
+   "columns": [
+    "dname",
+    "dnumber",
+    "mgr_ssn",
+    "mgr_start_date"
+   ],
+   "description": "A company department; used to store department names and manager information."
+  },
+  "company_1.project": {
+   "source": "spider",
+   "columns": [
+    "pname",
+    "pnumber",
+    "plocation",
+    "dnum"
+   ],
+   "description": "A company project; used to store project names and their controlling departments."
+  },
+  "company_1.dependent": {
+   "source": "spider",
+   "columns": [
+    "essn",
+    "dependent_name",
+    "sex",
+    "bdate",
+    "relationship"
+   ],
+   "description": "A dependent of an employee; used to track family members for benefits."
+  },
+  "company_1.dept_locations": {
+   "source": "spider",
+   "columns": [
+    "dnumber",
+    "dlocation"
+   ],
+   "description": "A location of a department; used to map departments to physical sites."
+  },
+  "battle_death.battle": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "name",
+    "date",
+    "bulgarian_commander",
+    "latin_commander",
+    "result"
+   ],
+   "description": "A historical battle; used to record commanders, dates, and outcomes."
+  },
+  "battle_death.ship": {
+   "source": "spider",
+   "columns": [
+    "lost_in_battle",
+    "id",
+    "name",
+    "tonnage",
+    "ship_type",
+    "location",
+    "disposition_of_ship"
+   ],
+   "description": "A ship; used to track ship specifications and their fate in battles."
+  },
+  "battle_death.death": {
+   "source": "spider",
+   "columns": [
+    "caused_by_ship_id",
+    "id",
+    "note",
+    "killed",
+    "injured"
+   ],
+   "description": "Casualties caused by a ship; used to record killed and injured counts."
+  },
+  "decoration_competition.college": {
+   "source": "spider",
+   "columns": [
+    "college_id",
+    "name",
+    "leader_name",
+    "college_location"
+   ],
+   "description": "A participating college; used to store college names and leadership details."
+  },
+  "decoration_competition.member": {
+   "source": "spider",
+   "columns": [
+    "member_id",
+    "name",
+    "country",
+    "college_id"
+   ],
+   "description": "A competition member; used to link individuals to their respective colleges."
+  },
+  "decoration_competition.round": {
+   "source": "spider",
+   "columns": [
+    "round_id",
+    "member_id",
+    "decoration_theme",
+    "rank_in_round"
+   ],
+   "description": "A member's performance in a round; used to track themes and rankings."
+  },
+  "icfp_1.inst": {
+   "source": "spider",
+   "columns": [
+    "instid",
+    "name",
+    "country"
+   ],
+   "description": "An institution; used to store the name and country of academic organizations."
+  },
+  "icfp_1.authors": {
+   "source": "spider",
+   "columns": [
+    "authid",
+    "lname",
+    "fname"
+   ],
+   "description": "An author; used to store the names of individuals writing papers."
+  },
+  "icfp_1.papers": {
+   "source": "spider",
+   "columns": [
+    "paperid",
+    "title"
+   ],
+   "description": "A research paper; used to store the titles of submitted works."
+  },
+  "icfp_1.authorship": {
+   "source": "spider",
+   "columns": [
+    "authid",
+    "instid",
+    "paperid",
+    "authorder"
+   ],
+   "description": "A row links an author to a paper and institution; used to track paper authorship."
+  },
+  "program_share.program": {
+   "source": "spider",
+   "columns": [
+    "program_id",
+    "name",
+    "origin",
+    "launch",
+    "owner"
+   ],
+   "description": "A row represents a TV program; used to store program details and ownership."
+  },
+  "program_share.channel": {
+   "source": "spider",
+   "columns": [
+    "channel_id",
+    "name",
+    "owner",
+    "share_in_percent",
+    "rating_in_percent"
+   ],
+   "description": "A row represents a broadcast channel; used to track channel ownership and ratings."
+  },
+  "program_share.broadcast": {
+   "source": "spider",
+   "columns": [
+    "channel_id",
+    "program_id",
+    "time_of_day"
+   ],
+   "description": "A row represents a scheduled program broadcast on a channel; used for scheduling."
+  },
+  "program_share.broadcast_share": {
+   "source": "spider",
+   "columns": [
+    "channel_id",
+    "program_id",
+    "date",
+    "share_in_percent"
+   ],
+   "description": "A row represents a program's audience share on a date; used for viewership analysis."
+  },
+  "employee_hire_evaluation.employee": {
+   "source": "spider",
+   "columns": [
+    "employee_id",
+    "name",
+    "age",
+    "city"
+   ],
+   "description": "A row represents an employee; used to store personal details of staff."
+  },
+  "employee_hire_evaluation.shop": {
+   "source": "spider",
+   "columns": [
+    "shop_id",
+    "name",
+    "location",
+    "district",
+    "number_products",
+    "manager_name"
+   ],
+   "description": "A row represents a retail shop; used to store shop locations and management."
+  },
+  "employee_hire_evaluation.hiring": {
+   "source": "spider",
+   "columns": [
+    "shop_id",
+    "employee_id",
+    "start_from",
+    "is_full_time"
+   ],
+   "description": "A row represents an employee's hiring at a shop; used to track employment terms."
+  },
+  "employee_hire_evaluation.evaluation": {
+   "source": "spider",
+   "columns": [
+    "employee_id",
+    "year_awarded",
+    "bonus"
+   ],
+   "description": "A row represents an employee's annual performance bonus; used for evaluation tracking."
+  },
+  "machine_repair.repair": {
+   "source": "spider",
+   "columns": [
+    "repair_id",
+    "name",
+    "launch_date",
+    "notes"
+   ],
+   "description": "A row represents a repair event; used to log repair details and dates."
+  },
+  "machine_repair.machine": {
+   "source": "spider",
+   "columns": [
+    "machine_id",
+    "making_year",
+    "class",
+    "team",
+    "machine_series",
+    "value_points",
+    "quality_rank"
+   ],
+   "description": "A row represents a machine; used to track machine specifications and quality."
+  },
+  "machine_repair.technician": {
+   "source": "spider",
+   "columns": [
+    "technician_id",
+    "name",
+    "team",
+    "starting_year",
+    "age"
+   ],
+   "description": "A row represents a technician; used to store technician profiles and team assignments."
+  },
+  "machine_repair.repair_assignment": {
+   "source": "spider",
+   "columns": [
+    "technician_id",
+    "repair_id",
+    "machine_id"
+   ],
+   "description": "A row links a technician to a specific machine repair; used for assignment tracking."
+  },
+  "insurance_and_eclaims.customers": {
+   "source": "spider",
+   "columns": [
+    "customer_id",
+    "customer_details"
+   ],
+   "description": "A row represents a customer; used to store customer identification and details."
+  },
+  "insurance_and_eclaims.staff": {
+   "source": "spider",
+   "columns": [
+    "staff_id",
+    "staff_details"
+   ],
+   "description": "A row represents a staff member; used to store staff identification and details."
+  },
+  "insurance_and_eclaims.policies": {
+   "source": "spider",
+   "columns": [
+    "policy_id",
+    "customer_id",
+    "policy_type_code",
+    "start_date",
+    "end_date"
+   ],
+   "description": "A row represents an insurance policy; used to link customers to policy types."
+  },
+  "insurance_and_eclaims.claim_headers": {
+   "source": "spider",
+   "columns": [
+    "claim_header_id",
+    "claim_status_code",
+    "claim_type_code",
+    "policy_id",
+    "date_of_claim",
+    "date_of_settlement",
+    "amount_claimed",
+    "amount_piad"
+   ],
+   "description": "A row represents a claim summary; used to track claim amounts and settlement status."
+  },
+  "insurance_and_eclaims.claims_documents": {
+   "source": "spider",
+   "columns": [
+    "claim_id",
+    "document_type_code",
+    "created_by_staff_id",
+    "created_date"
+   ],
+   "description": "A row represents a document for a claim; used to track claim documentation."
+  },
+  "insurance_and_eclaims.claims_processing_stages": {
+   "source": "spider",
+   "columns": [
+    "claim_stage_id",
+    "next_claim_stage_id",
+    "claim_status_name",
+    "claim_status_description"
+   ],
+   "description": "A row represents a processing stage; used to define the claim workflow sequence."
+  },
+  "insurance_and_eclaims.claims_processing": {
+   "source": "spider",
+   "columns": [
+    "claim_processing_id",
+    "claim_id",
+    "claim_outcome_code",
+    "claim_stage_id",
+    "staff_id"
+   ],
+   "description": "A row represents a claim's progress through a stage; used to track processing history."
+  },
+  "party_people.region": {
+   "source": "spider",
+   "columns": [
+    "region_id",
+    "region_name",
+    "date",
+    "label",
+    "format",
+    "catalogue"
+   ],
+   "description": "A row is a specific region; used to categorize political parties by geographic area."
+  },
+  "party_people.party": {
+   "source": "spider",
+   "columns": [
+    "party_id",
+    "minister",
+    "took_office",
+    "left_office",
+    "region_id",
+    "party_name"
+   ],
+   "description": "A row is a political party; used to track party names, ministers, and regional affiliations."
+  },
+  "party_people.member": {
+   "source": "spider",
+   "columns": [
+    "member_id",
+    "member_name",
+    "party_id",
+    "in_office"
+   ],
+   "description": "A row is a party member; used to track membership and office status."
+  },
+  "party_people.party_events": {
+   "source": "spider",
+   "columns": [
+    "event_id",
+    "event_name",
+    "party_id",
+    "member_in_charge_id"
+   ],
+   "description": "A row is a party event; used to manage events and the members in charge."
+  },
+  "network_2.person": {
+   "source": "spider",
+   "columns": [
+    "name",
+    "age",
+    "city",
+    "gender",
+    "job"
+   ],
+   "description": "A row is a person; used to store personal demographics and professional details."
+  },
+  "network_2.personfriend": {
+   "source": "spider",
+   "columns": [
+    "name",
+    "friend",
+    "year"
+   ],
+   "description": "A row is a friendship; used to track social connections and the year they started."
+  },
+  "college_2.classroom": {
+   "source": "spider",
+   "columns": [
+    "building",
+    "room_number",
+    "capacity"
+   ],
+   "description": "A row is a classroom; used to track building locations and seating capacities."
+  },
+  "college_2.department": {
+   "source": "spider",
+   "columns": [
+    "dept_name",
+    "building",
+    "budget"
+   ],
+   "description": "A row is an academic department; used to manage budgets and building locations."
+  },
+  "college_2.course": {
+   "source": "spider",
+   "columns": [
+    "course_id",
+    "title",
+    "dept_name",
+    "credits"
+   ],
+   "description": "A row is a course; used to store course titles, credits, and owning departments."
+  },
+  "college_2.instructor": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "name",
+    "dept_name",
+    "salary"
+   ],
+   "description": "A row is an instructor; used to track faculty names, salaries, and departments."
+  },
+  "college_2.section": {
+   "source": "spider",
+   "columns": [
+    "course_id",
+    "sec_id",
+    "semester",
+    "year",
+    "building",
+    "room_number",
+    "time_slot_id"
+   ],
+   "description": "A row is a specific course section; used to schedule classes in rooms and times."
+  },
+  "college_2.teaches": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "course_id",
+    "sec_id",
+    "semester",
+    "year"
+   ],
+   "description": "A row is a teaching assignment; used to link instructors to specific course sections."
+  },
+  "college_2.student": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "name",
+    "dept_name",
+    "tot_cred"
+   ],
+   "description": "A row is a student; used to track names, departments, and total credits earned."
+  },
+  "college_2.takes": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "course_id",
+    "sec_id",
+    "semester",
+    "year",
+    "grade"
+   ],
+   "description": "A row is a student enrollment; used to track courses taken and grades received."
+  },
+  "college_2.advisor": {
+   "source": "spider",
+   "columns": [
+    "s_id",
+    "i_id"
+   ],
+   "description": "A row is an advisory relationship; used to link students to their faculty advisors."
+  },
+  "college_2.time_slot": {
+   "source": "spider",
+   "columns": [
+    "time_slot_id",
+    "day",
+    "start_hr",
+    "start_min",
+    "end_hr",
+    "end_min"
+   ],
+   "description": "A row is a time slot; used to define class schedules by day and time."
+  },
+  "college_2.prereq": {
+   "source": "spider",
+   "columns": [
+    "course_id",
+    "prereq_id"
+   ],
+   "description": "A row is a course prerequisite; used to define required courses for other courses."
+  },
+  "customers_and_addresses.addresses": {
+   "source": "spider",
+   "columns": [
+    "address_id",
+    "address_content",
+    "city",
+    "zip_postcode",
+    "state_province_county",
+    "country",
+    "other_address_details"
+   ],
+   "description": "A row is a physical address; used to store detailed location information for entities."
+  },
+  "customers_and_addresses.products": {
+   "source": "spider",
+   "columns": [
+    "product_id",
+    "product_details"
+   ],
+   "description": "A row is a product; used to maintain a catalog of product details."
+  },
+  "customers_and_addresses.customers": {
+   "source": "spider",
+   "columns": [
+    "customer_id",
+    "payment_method",
+    "customer_name",
+    "date_became_customer",
+    "other_customer_details"
+   ],
+   "description": "A row is a customer; used to track customer names, payment methods, and registration dates."
+  },
+  "customers_and_addresses.customer_addresses": {
+   "source": "spider",
+   "columns": [
+    "customer_id",
+    "address_id",
+    "date_address_from",
+    "address_type",
+    "date_address_to"
+   ],
+   "description": "A customer's address record used to track location history and address types."
+  },
+  "customers_and_addresses.customer_contact_channels": {
+   "source": "spider",
+   "columns": [
+    "customer_id",
+    "channel_code",
+    "active_from_date",
+    "active_to_date",
+    "contact_number"
+   ],
+   "description": "A customer's contact method used to manage active communication channels and numbers."
+  },
+  "customers_and_addresses.customer_orders": {
+   "source": "spider",
+   "columns": [
+    "order_id",
+    "customer_id",
+    "order_status",
+    "order_date",
+    "order_details"
+   ],
+   "description": "A customer's order used to track order status, dates, and general details."
+  },
+  "customers_and_addresses.order_items": {
+   "source": "spider",
+   "columns": [
+    "order_id",
+    "product_id",
+    "order_quantity"
+   ],
+   "description": "A specific product in an order used to track quantities per order."
+  },
+  "pets_1.student": {
+   "source": "spider",
+   "columns": [
+    "stuid",
+    "lname",
+    "fname",
+    "age",
+    "sex",
+    "major",
+    "advisor",
+    "city_code"
+   ],
+   "description": "A student's personal details used to manage academic and demographic information."
+  },
+  "pets_1.has_pet": {
+   "source": "spider",
+   "columns": [
+    "stuid",
+    "petid"
+   ],
+   "description": "A link between a student and a pet used to track pet ownership."
+  },
+  "pets_1.pets": {
+   "source": "spider",
+   "columns": [
+    "petid",
+    "pettype",
+    "pet_age",
+    "weight"
+   ],
+   "description": "A pet's characteristics used to store type, age, and weight data."
+  },
+  "car_1.continents": {
+   "source": "spider",
+   "columns": [
+    "contid",
+    "continent"
+   ],
+   "description": "A continent's name used to categorize geographical regions."
+  },
+  "car_1.countries": {
+   "source": "spider",
+   "columns": [
+    "countryid",
+    "countryname",
+    "continent"
+   ],
+   "description": "A country's name and its continent used for geographical mapping."
+  },
+  "car_1.car_makers": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "maker",
+    "fullname",
+    "country"
+   ],
+   "description": "A car manufacturer's details used to track makers and their origin countries."
+  },
+  "car_1.model_list": {
+   "source": "spider",
+   "columns": [
+    "modelid",
+    "maker",
+    "model"
+   ],
+   "description": "A car model associated with a maker used to list available models."
+  },
+  "car_1.car_names": {
+   "source": "spider",
+   "columns": [
+    "makeid",
+    "model",
+    "make"
+   ],
+   "description": "A car's make and model used to identify specific vehicle brands."
+  },
+  "car_1.cars_data": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "mpg",
+    "cylinders",
+    "edispl",
+    "horsepower",
+    "weight",
+    "accelerate",
+    "year"
+   ],
+   "description": "A vehicle's technical specifications used to analyze performance and efficiency."
+  },
+  "shop_membership.member": {
+   "source": "spider",
+   "columns": [
+    "member_id",
+    "card_number",
+    "name",
+    "hometown",
+    "level"
+   ],
+   "description": "A member's profile used to track membership levels and contact information."
+  },
+  "shop_membership.branch": {
+   "source": "spider",
+   "columns": [
+    "branch_id",
+    "name",
+    "open_year",
+    "address_road",
+    "city",
+    "membership_amount"
+   ],
+   "description": "A shop branch's details used to manage locations and membership fees."
+  },
+  "shop_membership.membership_register_branch": {
+   "source": "spider",
+   "columns": [
+    "member_id",
+    "branch_id",
+    "register_year"
+   ],
+   "description": "A member's registration at a branch used to track sign-up history."
+  },
+  "shop_membership.purchase": {
+   "source": "spider",
+   "columns": [
+    "member_id",
+    "branch_id",
+    "year",
+    "total_pounds"
+   ],
+   "description": "A member's annual purchase at a branch used to track spending totals."
+  },
+  "manufacturer.manufacturer": {
+   "source": "spider",
+   "columns": [
+    "manufacturer_id",
+    "open_year",
+    "name",
+    "num_of_factories",
+    "num_of_shops"
+   ],
+   "description": "A manufacturer's profile used to track factory and shop counts."
+  },
+  "manufacturer.furniture": {
+   "source": "spider",
+   "columns": [
+    "furniture_id",
+    "name",
+    "num_of_component",
+    "market_rate"
+   ],
+   "description": "A furniture item's specifications used to track components and market rates."
+  },
+  "manufacturer.furniture_manufacte": {
+   "source": "spider",
+   "columns": [
+    "manufacturer_id",
+    "furniture_id",
+    "price_in_dollar"
+   ],
+   "description": "A manufacturer's production of furniture used to track specific pricing."
+  },
+  "musical.musical": {
+   "source": "spider",
+   "columns": [
+    "musical_id",
+    "name",
+    "year",
+    "award",
+    "category",
+    "nominee",
+    "result"
+   ],
+   "description": "A row is a musical award nomination; used to track musicals, categories, and results."
+  },
+  "musical.actor": {
+   "source": "spider",
+   "columns": [
+    "actor_id",
+    "name",
+    "musical_id",
+    "character",
+    "duration",
+    "age"
+   ],
+   "description": "A row is an actor's role in a musical; used to track actor details and durations."
+  },
+  "candidate_poll.candidate": {
+   "source": "spider",
+   "columns": [
+    "candidate_id",
+    "people_id",
+    "poll_source",
+    "date",
+    "support_rate",
+    "consider_rate",
+    "oppose_rate",
+    "unsure_rate"
+   ],
+   "description": "A row is a candidate's polling data on a specific date; used to track support rates."
+  },
+  "candidate_poll.people": {
+   "source": "spider",
+   "columns": [
+    "people_id",
+    "sex",
+    "name",
+    "date_of_birth",
+    "height",
+    "weight"
+   ],
+   "description": "A row is a person's biographical information; used to store personal details of candidates."
+  },
+  "voter_1.area_code_state": {
+   "source": "spider",
+   "columns": [
+    "area_code",
+    "state"
+   ],
+   "description": "A row maps an area code to a state; used for geographic phone number lookup."
+  },
+  "voter_1.contestants": {
+   "source": "spider",
+   "columns": [
+    "contestant_number",
+    "contestant_name"
+   ],
+   "description": "A row is a contest participant; used to list all contestants in an election."
+  },
+  "voter_1.votes": {
+   "source": "spider",
+   "columns": [
+    "vote_id",
+    "phone_number",
+    "state",
+    "contestant_number",
+    "created"
+   ],
+   "description": "A row is a single vote cast; used to track voting activity and contestant choices."
+  },
+  "match_season.country": {
+   "source": "spider",
+   "columns": [
+    "country_id",
+    "country_name",
+    "capital",
+    "official_native_language"
+   ],
+   "description": "A row is a country's basic info; used to store national details and languages."
+  },
+  "match_season.team": {
+   "source": "spider",
+   "columns": [
+    "team_id",
+    "name"
+   ],
+   "description": "A row is a sports team; used to maintain a list of team names."
+  },
+  "match_season.match_season": {
+   "source": "spider",
+   "columns": [
+    "season",
+    "player",
+    "position",
+    "country",
+    "team",
+    "draft_pick_number",
+    "draft_class",
+    "college"
+   ],
+   "description": "A row is a player's season record; used to track draft and college details."
+  },
+  "match_season.player": {
+   "source": "spider",
+   "columns": [
+    "player_id",
+    "player",
+    "years_played",
+    "total_wl",
+    "singles_wl",
+    "doubles_wl",
+    "team"
+   ],
+   "description": "A row is a player's career statistics; used to track win-loss records and teams."
+  },
+  "csu_1.campuses": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "campus",
+    "location",
+    "county",
+    "year"
+   ],
+   "description": "A row is a university campus; used to store location and founding year."
+  },
+  "csu_1.csu_fees": {
+   "source": "spider",
+   "columns": [
+    "campus",
+    "year",
+    "campusfee"
+   ],
+   "description": "A row is a campus's fees for a year; used to track tuition costs."
+  },
+  "csu_1.degrees": {
+   "source": "spider",
+   "columns": [
+    "year",
+    "campus",
+    "degrees"
+   ],
+   "description": "A row is the number of degrees awarded by a campus per year."
+  },
+  "csu_1.discipline_enrollments": {
+   "source": "spider",
+   "columns": [
+    "campus",
+    "discipline",
+    "year",
+    "undergraduate",
+    "graduate"
+   ],
+   "description": "A row is enrollment by discipline and year; used to track student counts."
+  },
+  "csu_1.enrollments": {
+   "source": "spider",
+   "columns": [
+    "campus",
+    "year",
+    "totalenrollment_ay",
+    "fte_ay"
+   ],
+   "description": "A row is a campus's total annual enrollment; used to track student population."
+  },
+  "csu_1.faculty": {
+   "source": "spider",
+   "columns": [
+    "campus",
+    "year",
+    "faculty"
+   ],
+   "description": "A row is the faculty count for a campus per year; used for staffing data."
+  },
+  "orchestra.conductor": {
+   "source": "spider",
+   "columns": [
+    "conductor_id",
+    "name",
+    "age",
+    "nationality",
+    "year_of_work"
+   ],
+   "description": "A row is a conductor's profile; used to track nationality and years of work."
+  },
+  "orchestra.orchestra": {
+   "source": "spider",
+   "columns": [
+    "orchestra_id",
+    "orchestra",
+    "conductor_id",
+    "record_company",
+    "year_of_founded",
+    "major_record_format"
+   ],
+   "description": "A row is an orchestra's details; used to track founding year and record company."
+  },
+  "orchestra.performance": {
+   "source": "spider",
+   "columns": [
+    "performance_id",
+    "orchestra_id",
+    "type",
+    "date",
+    "official_ratings_(millions)",
+    "weekly_rank",
+    "share"
+   ],
+   "description": "A row is a specific orchestra performance; used to track ratings and rankings."
+  },
+  "orchestra.show": {
+   "source": "spider",
+   "columns": [
+    "show_id",
+    "performance_id",
+    "if_first_show",
+    "result",
+    "attendance"
+   ],
+   "description": "A single performance instance; used to track show results and attendance."
+  },
+  "customers_and_products_contacts.addresses": {
+   "source": "spider",
+   "columns": [
+    "address_id",
+    "line_1_number_building",
+    "city",
+    "zip_postcode",
+    "state_province_county",
+    "country"
+   ],
+   "description": "A physical address; used to store location details for customers or contacts."
+  },
+  "customers_and_products_contacts.products": {
+   "source": "spider",
+   "columns": [
+    "product_id",
+    "product_type_code",
+    "product_name",
+    "product_price"
+   ],
+   "description": "A specific product; used to manage product types, names, and pricing."
+  },
+  "customers_and_products_contacts.customers": {
+   "source": "spider",
+   "columns": [
+    "customer_id",
+    "payment_method_code",
+    "customer_number",
+    "customer_name",
+    "customer_address",
+    "customer_phone",
+    "customer_email"
+   ],
+   "description": "A customer entity; used to store contact and payment information."
+  },
+  "customers_and_products_contacts.contacts": {
+   "source": "spider",
+   "columns": [
+    "contact_id",
+    "customer_id",
+    "gender",
+    "first_name",
+    "last_name",
+    "contact_phone"
+   ],
+   "description": "An individual contact person associated with a customer; used for communication."
+  },
+  "customers_and_products_contacts.customer_address_history": {
+   "source": "spider",
+   "columns": [
+    "customer_id",
+    "address_id",
+    "date_from",
+    "date_to"
+   ],
+   "description": "A historical link between a customer and an address; used for tracking residency."
+  },
+  "customers_and_products_contacts.customer_orders": {
+   "source": "spider",
+   "columns": [
+    "order_id",
+    "customer_id",
+    "order_date",
+    "order_status_code"
+   ],
+   "description": "A customer's order; used to track order dates and status."
+  },
+  "customers_and_products_contacts.order_items": {
+   "source": "spider",
+   "columns": [
+    "order_item_id",
+    "order_id",
+    "product_id",
+    "order_quantity"
+   ],
+   "description": "A specific product within an order; used to track quantities ordered."
+  },
+  "small_bank_1.accounts": {
+   "source": "spider",
+   "columns": [
+    "custid",
+    "name"
+   ],
+   "description": "A bank account holder; used to map customer IDs to names."
+  },
+  "small_bank_1.savings": {
+   "source": "spider",
+   "columns": [
+    "custid",
+    "balance"
+   ],
+   "description": "A savings account; used to track the balance for a specific customer."
+  },
+  "small_bank_1.checking": {
+   "source": "spider",
+   "columns": [
+    "custid",
+    "balance"
+   ],
+   "description": "A checking account; used to track the balance for a specific customer."
+  },
+  "hr_1.regions": {
+   "source": "spider",
+   "columns": [
+    "region_id",
+    "region_name"
+   ],
+   "description": "A geographic region; used to categorize countries into larger areas."
+  },
+  "hr_1.countries": {
+   "source": "spider",
+   "columns": [
+    "country_id",
+    "country_name",
+    "region_id"
+   ],
+   "description": "A country; used to map countries to their respective regions."
+  },
+  "hr_1.departments": {
+   "source": "spider",
+   "columns": [
+    "department_id",
+    "department_name",
+    "manager_id",
+    "location_id"
+   ],
+   "description": "A company department; used to manage department names, managers, and locations."
+  },
+  "hr_1.jobs": {
+   "source": "spider",
+   "columns": [
+    "job_id",
+    "job_title",
+    "min_salary",
+    "max_salary"
+   ],
+   "description": "A job role; used to define job titles and salary ranges."
+  },
+  "hr_1.employees": {
+   "source": "spider",
+   "columns": [
+    "employee_id",
+    "first_name",
+    "last_name",
+    "email",
+    "phone_number",
+    "hire_date",
+    "job_id",
+    "salary",
+    "commission_pct",
+    "manager_id",
+    "department_id"
+   ],
+   "description": "An employee; used to store personal, professional, and salary details."
+  },
+  "hr_1.job_history": {
+   "source": "spider",
+   "columns": [
+    "employee_id",
+    "start_date",
+    "end_date",
+    "job_id",
+    "department_id"
+   ],
+   "description": "A past job assignment for an employee; used to track career movement."
+  },
+  "hr_1.locations": {
+   "source": "spider",
+   "columns": [
+    "location_id",
+    "street_address",
+    "postal_code",
+    "city",
+    "state_province",
+    "country_id"
+   ],
+   "description": "A physical business location; used to store address and country details."
+  },
+  "wine_1.grapes": {
+   "source": "spider",
+   "columns": [
+    "id",
+    "grape",
+    "color"
+   ],
+   "description": "A grape variety; used to track grape names and colors."
+  },
+  "wine_1.appellations": {
+   "source": "spider",
+   "columns": [
+    "no",
+    "appelation",
+    "county",
+    "state",
+    "area",
+    "isava"
+   ],
+   "description": "A wine-growing region; used to store appellation names and geographic details."
+  },
+  "wine_1.wine": {
+   "source": "spider",
+   "columns": [
+    "no",
+    "grape",
+    "winery",
+    "appelation",
+    "state",
+    "name",
+    "year",
+    "price",
+    "score",
+    "cases",
+    "drink"
+   ],
+   "description": "A single wine bottle's details, used to catalog wine characteristics, pricing, and quality scores."
+  }
+ },
+ "gold_ids": {
+  "admissions": "hosp.admissions",
+  "chartevents": "icu.chartevents",
+  "cost": "hosp.cost",
+  "d_icd_diagnoses": "hosp.d_icd_diagnoses",
+  "d_icd_procedures": "hosp.d_icd_procedures",
+  "d_items": "icu.d_items",
+  "d_labitems": "hosp.d_labitems",
+  "diagnoses_icd": "hosp.diagnoses_icd",
+  "icustays": "icu.icustays",
+  "inputevents": "icu.inputevents",
+  "labevents": "hosp.labevents",
+  "microbiologyevents": "hosp.microbiologyevents",
+  "outputevents": "icu.outputevents",
+  "patients": "hosp.patients",
+  "prescriptions": "hosp.prescriptions",
+  "procedures_icd": "hosp.procedures_icd",
+  "transfers": "hosp.transfers"
+ }
+}
